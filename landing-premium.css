@@ -1,0 +1,1752 @@
+/* ==========================================================
+   LANDING ANSIEDAD - Martín-Forero · Psicología
+   Misma paleta y tipografías que la web principal
+   ========================================================== */
+
+:root {
+    --color-fondo-base: #F8EFEA;
+    --color-texto-oscuro: #4A3C32;
+    --color-texto-suave: #5a4b41;
+    --color-navbar: #FDF9F7;
+    --color-naranja-quemado: #E2725B;
+    --color-naranja-oscuro: #c9614b;
+    --color-melocoton: #F6AD9C;
+    --color-verde-principal: #5C7457;
+    --color-verde-oscuro: #4A5D46;
+    --color-montana-oscura: #3A474D;
+    --color-blanco: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    padding-top: 30px;
+    /* Espacio para la barra superior fija */
+    font-family: 'Roboto', sans-serif;
+    color: var(--color-texto-oscuro);
+    line-height: 1.7;
+    background-color: transparent;
+    overflow-x: hidden;
+}
+
+/* Fondo de montañas, igual que en la home */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: -1;
+    background-color: var(--color-fondo-base);
+    background-image: url('Montañas fondo con azul.webp');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: 'Lora', serif;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--color-texto-oscuro);
+}
+
+a {
+    color: inherit;
+}
+
+/* Tarjeta blanca translúcida (mismo estilo que las secciones de la home) */
+.ans-tarjeta {
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(74, 60, 50, 0.1);
+    padding: 2.5rem;
+}
+
+.ans-eyebrow {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-naranja-quemado);
+    margin-bottom: 1rem;
+}
+
+.ans-info .ans-eyebrow-claro {
+    color: var(--color-melocoton);
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+/* ===== BOTÓN PRINCIPAL ===== */
+.ans-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: linear-gradient(135deg, var(--color-naranja-quemado), var(--color-naranja-oscuro));
+    color: var(--color-blanco);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.15rem;
+    padding: 1.1rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(226, 114, 91, 0.4);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ans-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(226, 114, 91, 0.5);
+}
+
+.ans-btn-grande {
+    max-width: 420px;
+    margin-top: 1.5rem;
+}
+
+/* ===== BARRA SUPERIOR (igual que la home) ===== */
+.top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #251c17;
+    color: var(--color-blanco);
+    height: 30px;
+    z-index: 1001;
+    display: flex;
+    align-items: center;
+}
+
+.top-bar-content {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+}
+
+.top-bar-link {
+    color: var(--color-blanco);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-left: 1.5rem;
+    transition: opacity 0.3s ease;
+}
+
+.top-bar-link:hover {
+    opacity: 0.8;
+}
+
+.top-bar-link i {
+    margin-right: 8px;
+}
+
+/* ===== BARRA CLARA CON LOGO (como la navbar de la web principal) ===== */
+.barra-logo {
+    position: sticky;
+    top: 30px;
+    z-index: 1000;
+    /* Más transparente: deja ver las montañas difuminadas detrás */
+    background-color: rgba(253, 249, 247, 0.45);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.barra-logo-in {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 84px;
+}
+
+.barra-logo img {
+    height: 64px;
+    width: auto;
+    display: block;
+}
+
+.barra-logo-btn {
+    background: linear-gradient(135deg, #E2725B, #c9614b);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.7rem 1.3rem;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(226, 114, 91, 0.35);
+    white-space: nowrap;
+    transition: transform 0.2s ease;
+}
+
+.barra-logo-btn:hover {
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .barra-logo-in {
+        height: 68px;
+    }
+
+    .barra-logo img {
+        height: 50px;
+    }
+
+    .barra-logo-btn {
+        font-size: 0.85rem;
+        padding: 0.6rem 0.9rem;
+    }
+}
+
+/* ===== CABECERA ===== */
+.ans-header {
+    display: flex;
+    justify-content: center;
+    padding-top: 1.5rem;
+}
+
+.ans-logo {
+    display: inline-block;
+    height: 150px;
+}
+
+.ans-logo img {
+    height: 100%;
+    width: auto;
+    display: block;
+    filter: brightness(0) invert(1) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+}
+
+/* ===== 1. HERO ===== */
+.ans-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding-top: 2.5rem;
+    padding-bottom: 4rem;
+}
+
+/* Recuadro de presentación a la izquierda y foto a la derecha (en móvil: texto y debajo la foto) */
+.ans-hero-fila {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 2.5rem;
+    align-items: center;
+    max-width: 1000px;
+    width: 100%;
+}
+
+.ans-hero-foto {
+    margin: 0;
+    text-align: center;
+}
+
+.ans-hero-foto img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid rgba(253, 249, 247, 0.9);
+    box-shadow: 0 10px 30px rgba(58, 71, 77, 0.35);
+    display: block;
+}
+
+.ans-hero-foto figcaption {
+    display: inline-flex;
+    flex-direction: column;
+    margin-top: -1.4rem;
+    position: relative;
+    background-color: rgba(253, 249, 247, 0.92);
+    border-radius: 12px;
+    padding: 0.5rem 1rem;
+    box-shadow: 0 4px 14px rgba(58, 71, 77, 0.2);
+    line-height: 1.35;
+}
+
+.ans-hero-foto figcaption strong {
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+    color: var(--color-texto-oscuro);
+}
+
+.sin-corte {
+    white-space: nowrap;
+}
+
+.ans-hero-foto figcaption span {
+    font-size: 0.75rem;
+    color: var(--color-texto-suave);
+}
+
+.ans-hero-texto {
+    text-align: left;
+    color: var(--color-blanco);
+    /* Velo suave para que el texto se lea bien sobre las montañas (igual que la cabecera de la home) */
+    background: rgba(58, 71, 77, 0.35);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    border-radius: 16px;
+    padding: 2.2rem 2.4rem;
+}
+
+.ans-hero-texto .ans-eyebrow {
+    color: var(--color-blanco);
+    opacity: 0.9;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.ans-hero h1 {
+    font-family: 'EB Garamond', serif;
+    font-size: 2.9rem;
+    font-weight: 600;
+    line-height: 1.12;
+    color: var(--color-blanco);
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.45);
+    margin-bottom: 1.5rem;
+}
+
+.ans-subtitulo {
+    font-size: 1.3rem;
+    font-weight: 300;
+    line-height: 1.6;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+    max-width: 640px;
+}
+
+.ans-subtitulo strong {
+    font-weight: 500;
+}
+
+.ans-seguir-leyendo {
+    display: inline-flex;
+    font-size: 1.1rem;
+    font-family: 'Lora', serif;
+    font-style: italic;
+    background: rgba(58, 71, 77, 0.75);
+    border-radius: 50px;
+    padding: 0.6rem 1.4rem !important;
+    border-bottom: none !important;
+    margin-bottom: 1.5rem;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-blanco);
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+    padding-bottom: 2px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.ans-seguir-leyendo i {
+    animation: ans-rebote 2s infinite;
+}
+
+@keyframes ans-rebote {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(4px);
+    }
+}
+
+/* Bloque de reserva con el calendario de Cal.com */
+.ans-reserva,
+.ans-reserva-final {
+    width: 100%;
+    scroll-margin-top: 130px;
+    /* Translúcido y difuminado para que se integre con las montañas (antes era blanco casi opaco) */
+    background-color: rgba(253, 249, 247, 0.35);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(74, 60, 50, 0.12);
+    padding: 2rem 2rem 1.5rem;
+}
+
+.ans-reserva-cabecera {
+    text-align: center;
+    border: 2px solid var(--color-verde-principal);
+    background-color: var(--color-navbar);
+    border-radius: 8px;
+    padding: 1.2rem 1.5rem;
+    max-width: 800px;
+    margin: 0 auto 1.5rem;
+}
+
+.ans-reserva-cabecera h2 {
+    font-size: 1.5rem;
+    color: var(--color-naranja-quemado);
+    margin-bottom: 0.4rem;
+}
+
+.ans-reserva-cabecera p {
+    margin: 0;
+    color: var(--color-texto-suave);
+}
+
+.ans-cal {
+    width: 100%;
+    min-height: 420px;
+    overflow: auto;
+}
+
+.ans-reserva .ans-cta-alternativa {
+    color: var(--color-texto-oscuro);
+    font-weight: 500;
+}
+
+.ans-reserva-final {
+    margin-top: 2.5rem;
+    background-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+.ans-reserva-final h3 {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-melocoton);
+}
+
+/* Cuadro de contacto (mismo estilo que el formulario de la newsletter) */
+.ans-cta-card {
+    background: linear-gradient(145deg, var(--color-verde-principal), var(--color-verde-oscuro));
+    color: var(--color-blanco);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(74, 93, 70, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ans-cta-card h2 {
+    color: var(--color-blanco);
+    font-size: 1.7rem;
+    margin-bottom: 0.8rem;
+    text-align: center;
+}
+
+.ans-cta-card p {
+    margin-bottom: 1.2rem;
+    opacity: 0.95;
+}
+
+.ans-cta-lista {
+    list-style: none;
+    margin-bottom: 1.8rem;
+}
+
+.ans-cta-lista li {
+    margin-bottom: 0.5rem;
+    display: flex;
+    gap: 0.7rem;
+    align-items: baseline;
+}
+
+.ans-cta-lista i {
+    color: var(--color-melocoton);
+}
+
+.ans-cta-alternativa {
+    margin-top: 1rem;
+    margin-bottom: 0 !important;
+    font-size: 0.9rem;
+    text-align: center;
+    opacity: 0.9;
+}
+
+.ans-cta-alternativa a {
+    color: inherit;
+    font-weight: 500;
+}
+
+.ans-cta-alternativa-oscura {
+    text-align: left;
+    color: var(--color-texto-suave);
+}
+
+/* ===== 2. HISTORIA ===== */
+.ans-historia {
+    padding-bottom: 4rem;
+}
+
+.ans-historia-tarjeta {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3.5rem 4rem;
+}
+
+.ans-historia h2 {
+    font-family: 'EB Garamond', serif;
+    font-size: 2.6rem;
+    margin-bottom: 2rem;
+}
+
+.ans-historia p {
+    font-family: 'Lora', serif;
+    font-size: 1.15rem;
+    line-height: 1.85;
+    color: var(--color-texto-suave);
+    margin-bottom: 1.4rem;
+    text-align: justify;
+}
+
+/* Letra capital al inicio de la historia */
+.ans-capital::first-letter {
+    font-family: 'EB Garamond', serif;
+    float: left;
+    font-size: 4.2rem;
+    line-height: 0.85;
+    padding: 0.3rem 0.6rem 0 0;
+    color: var(--color-naranja-quemado);
+}
+
+.ans-giro {
+    margin: 2.5rem 0;
+    padding: 1.5rem 1.8rem;
+    border-left: 4px solid var(--color-naranja-quemado);
+    background-color: rgba(246, 173, 156, 0.15);
+    border-radius: 0 10px 10px 0;
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    line-height: 1.7;
+    color: var(--color-texto-oscuro);
+}
+
+.ans-giro strong {
+    color: var(--color-verde-principal);
+}
+
+.ans-historia .ans-eyebrow {
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    text-align: left;
+    color: var(--color-naranja-quemado);
+}
+
+.ans-historia .ans-nota-historia {
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.85rem;
+    font-style: italic;
+    opacity: 0.75;
+    margin-top: 2rem;
+    margin-bottom: 0;
+    border-top: 1px solid var(--color-melocoton);
+    padding-top: 1rem;
+}
+
+/* ===== 3. INFORMACIÓN ===== */
+.ans-info {
+    background-color: rgba(92, 116, 87, 0.88);
+    padding: 4.5rem 0;
+    margin-bottom: 4rem;
+}
+
+.ans-info h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    color: var(--color-fondo-base);
+    margin-bottom: 2.5rem;
+}
+
+.ans-info .ans-tarjeta {
+    margin-bottom: 2rem;
+}
+
+.ans-info p {
+    color: var(--color-texto-suave);
+    margin-bottom: 1rem;
+    text-align: justify;
+}
+
+.ans-info p:last-child {
+    margin-bottom: 0;
+}
+
+.ans-info strong {
+    color: var(--color-verde-principal);
+}
+
+.ans-info h3 {
+    font-size: 1.45rem;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--color-melocoton);
+}
+
+.ans-info .ans-subtitulo-seccion {
+    color: var(--color-fondo-base);
+    text-align: center;
+    border-bottom: none;
+    font-size: 1.7rem;
+    margin: 1rem 0 1.5rem;
+}
+
+.ans-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-items: stretch;
+    margin-bottom: 1.5rem;
+}
+
+.ans-info .ans-info-grid .ans-tarjeta {
+    margin-bottom: 0;
+}
+
+.ans-sintomas-mini {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+    margin: 1.5rem 0;
+}
+
+.ans-sintomas-mini div {
+    background-color: rgba(246, 173, 156, 0.15);
+    border-radius: 12px;
+    padding: 1rem 0.8rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.ans-sintomas-mini i {
+    font-size: 1.5rem;
+    color: var(--color-naranja-quemado);
+}
+
+.ans-sintomas-mini strong {
+    font-family: 'Lora', serif;
+    color: var(--color-texto-oscuro) !important;
+}
+
+.ans-sintomas-mini span {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--color-texto-suave);
+}
+
+.ans-info .ans-dato-linea {
+    text-align: left;
+    font-size: 0.95rem;
+    border-top: 1px dashed rgba(74, 60, 50, 0.2);
+    padding-top: 1rem;
+}
+
+.ans-dato-linea .ans-cifra {
+    font-size: 1.6rem;
+    margin-right: 0.3rem;
+}
+
+.ans-sintomas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.ans-info .ans-sintoma {
+    margin-bottom: 0;
+    padding: 2rem;
+}
+
+.ans-icono {
+    font-size: 2rem;
+    color: var(--color-naranja-quemado);
+    margin-bottom: 0.8rem;
+}
+
+.ans-sintoma h4 {
+    font-size: 1.25rem;
+    margin-bottom: 0.8rem;
+}
+
+.ans-sintoma ul {
+    list-style: none;
+}
+
+.ans-sintoma li {
+    padding: 0.35rem 0 0.35rem 1.2rem;
+    position: relative;
+    color: var(--color-texto-suave);
+    border-bottom: 1px dashed rgba(74, 60, 50, 0.12);
+}
+
+.ans-sintoma li:last-child {
+    border-bottom: none;
+}
+
+.ans-sintoma li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.95rem;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-melocoton);
+}
+
+.ans-dos-columnas {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 1.5rem;
+}
+
+.ans-lista-definiciones {
+    list-style: none;
+}
+
+.ans-lista-definiciones li {
+    margin-bottom: 0.9rem;
+    color: var(--color-texto-suave);
+}
+
+.ans-datos .ans-dato {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.3rem;
+}
+
+.ans-cifra {
+    font-family: 'EB Garamond', serif;
+    font-size: 2.3rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--color-naranja-quemado);
+}
+
+.ans-datos .ans-dato p {
+    font-size: 0.95rem;
+    margin-bottom: 0;
+    text-align: left;
+}
+
+.ans-pasos-circulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    margin: 1.5rem 0 1.8rem;
+}
+
+.ans-pasos-circulo div {
+    flex: 1;
+    text-align: center;
+    background-color: rgba(246, 173, 156, 0.15);
+    border-radius: 12px;
+    padding: 1rem 0.8rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--color-texto-oscuro);
+}
+
+.ans-pasos-circulo span {
+    display: block;
+    font-family: 'EB Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--color-naranja-quemado);
+    line-height: 1.2;
+}
+
+.ans-pasos-circulo i {
+    color: var(--color-verde-principal);
+}
+
+.ans-lista-check {
+    list-style: none;
+    margin: 1rem 0 1.5rem;
+}
+
+.ans-lista-check li {
+    position: relative;
+    padding-left: 2.2rem;
+    margin-bottom: 0.8rem;
+    color: var(--color-texto-suave);
+}
+
+.ans-lista-check li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 0.1rem;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: rgba(226, 114, 91, 0.12);
+    color: var(--color-naranja-quemado);
+    font-weight: bold;
+}
+
+.ans-info .ans-matiz {
+    font-style: italic;
+    font-size: 0.95rem;
+}
+
+.ans-fuentes {
+    color: var(--color-fondo-base);
+    font-size: 0.85rem;
+    opacity: 0.9;
+}
+
+.ans-fuentes summary {
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.ans-fuentes ul {
+    margin-top: 0.6rem;
+    padding-left: 1.2rem;
+}
+
+.ans-fuentes li {
+    margin-bottom: 0.3rem;
+}
+
+/* ===== 4. CTA FINAL ===== */
+.ans-final {
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(74, 60, 50, 0.1);
+    padding: 3.5rem;
+    margin-bottom: 3rem;
+    max-width: 1036px;
+}
+
+.ans-final-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.ans-final-foto img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid var(--color-blanco);
+    box-shadow: 0 8px 25px rgba(74, 60, 50, 0.2);
+}
+
+.ans-final h2 {
+    font-family: 'EB Garamond', serif;
+    font-size: 2.4rem;
+    margin-bottom: 1rem;
+}
+
+.ans-final-texto>p {
+    color: var(--color-texto-suave);
+    margin-bottom: 1.5rem;
+}
+
+.ans-final strong {
+    color: var(--color-verde-principal);
+}
+
+.ans-pasos {
+    list-style: none;
+}
+
+.ans-pasos li {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    color: var(--color-texto-suave);
+}
+
+.ans-pasos li span {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: var(--color-verde-principal);
+    color: var(--color-blanco);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ans-crisis {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-melocoton);
+    font-size: 0.9rem;
+    color: var(--color-texto-suave);
+    text-align: center;
+}
+
+.ans-crisis i {
+    color: var(--color-naranja-quemado);
+    margin-right: 0.3rem;
+}
+
+.ans-crisis a {
+    font-weight: 700;
+}
+
+/* ===== FOOTER Y WHATSAPP (iguales a la home) ===== */
+.footer {
+    background-color: var(--color-montana-oscura);
+    color: var(--color-fondo-base);
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+.footer-legal {
+    margin-top: 0.8rem;
+    font-size: 0.9rem;
+}
+
+.footer-legal a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.whatsapp-flotante {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #25D366;
+    color: var(--color-blanco);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 999;
+    transition: transform 0.3s ease;
+}
+
+.whatsapp-flotante:hover {
+    transform: scale(1.1);
+}
+
+/* Letrero naranja encima del botón de WhatsApp */
+.whatsapp-letrero {
+    position: absolute;
+    bottom: calc(100% + 14px);
+    right: 0;
+    background: linear-gradient(135deg, var(--color-naranja-quemado), var(--color-naranja-oscuro));
+    color: var(--color-blanco);
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+    white-space: nowrap;
+    padding: 0.6rem 1rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(226, 114, 91, 0.45);
+    animation: letrero-latido 2.8s ease-in-out infinite;
+}
+
+/* Flechita apuntando al botón */
+.whatsapp-letrero::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    right: 22px;
+    border-width: 8px 8px 0 8px;
+    border-style: solid;
+    border-color: var(--color-naranja-oscuro) transparent transparent transparent;
+}
+
+/* Al pasar el ratón por el botón, el letrero no se agranda con él */
+.whatsapp-flotante:hover .whatsapp-letrero {
+    transform: scale(0.91);
+    transform-origin: bottom right;
+}
+
+@keyframes letrero-latido {
+
+    0%,
+    100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -4px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .whatsapp-letrero {
+        animation: none;
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 992px) {
+    .ans-hero {
+        grid-template-columns: 1fr;
+        min-height: 0;
+        gap: 2rem;
+        padding-bottom: 3.5rem;
+    }
+
+    .ans-hero-texto {
+        text-align: center;
+    }
+
+    .ans-hero-fila {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+        justify-items: center;
+    }
+
+    .ans-hero-foto img {
+        width: 190px;
+        margin: 0 auto;
+    }
+
+    .ans-subtitulo {
+        margin: 0 auto;
+    }
+
+    .ans-subtitulo {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+
+    .ans-sintomas-grid,
+    .ans-dos-columnas,
+    .ans-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ans-pasos-circulo {
+        flex-direction: column;
+    }
+
+    .ans-pasos-circulo div {
+        width: 100%;
+    }
+
+    .ans-pasos-circulo i {
+        transform: rotate(90deg);
+    }
+
+    .ans-final-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 2rem;
+    }
+
+    .ans-final-foto img {
+        max-width: 220px;
+        display: block;
+        margin: 0 auto;
+    }
+
+    .ans-pasos li {
+        text-align: left;
+    }
+
+    .ans-btn-grande {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .ans-cta-alternativa-oscura {
+        text-align: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 0 1rem;
+    }
+
+    /* Barra superior: solo iconos, como en la home */
+    .top-bar-link span {
+        display: none;
+    }
+
+    .top-bar-content {
+        justify-content: center;
+        gap: 2rem;
+    }
+
+    .top-bar-link {
+        font-size: 1rem;
+        margin-left: 0;
+    }
+
+    .ans-reserva {
+        padding: 1.2rem 0.6rem 1rem;
+    }
+
+    /* En móvil: foto pequeña y nombre al lado, como una tarjeta de presentación */
+    .ans-hero-foto {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        background-color: rgba(253, 249, 247, 0.85);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-radius: 60px 16px 16px 60px;
+        padding: 0.4rem 1.2rem 0.4rem 0.4rem;
+        box-shadow: 0 6px 18px rgba(58, 71, 77, 0.2);
+        text-align: left;
+    }
+
+    .ans-hero-foto img {
+        width: 92px;
+        border-width: 3px;
+        box-shadow: none;
+        margin: 0;
+        flex-shrink: 0;
+    }
+
+    .ans-hero-foto figcaption {
+        margin-top: 0;
+        background: none;
+        box-shadow: none;
+        padding: 0;
+    }
+
+    .ans-hero-foto figcaption strong {
+        font-size: 1.1rem;
+    }
+
+    .ans-hero-foto figcaption span {
+        font-size: 0.78rem;
+    }
+
+    .ans-reserva-cabecera {
+        margin-left: 0.4rem;
+        margin-right: 0.4rem;
+    }
+
+    .ans-reserva-cabecera h2 {
+        font-size: 1.25rem;
+    }
+
+    .ans-sintomas-mini {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+
+    .ans-sintomas-mini div {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        gap: 0.7rem;
+        padding: 0.7rem 0.9rem;
+    }
+
+    .ans-sintomas-mini strong {
+        min-width: 4.8rem;
+    }
+
+    .ans-historia .ans-eyebrow {
+        font-size: 0.75rem;
+    }
+
+    .ans-header {
+        padding-top: 1rem;
+    }
+
+    .ans-logo {
+        height: 80px;
+    }
+
+    .ans-hero {
+        padding-top: 1rem;
+        gap: 1.2rem;
+    }
+
+    .ans-hero-texto {
+        padding: 1.5rem 1.2rem;
+    }
+
+    .ans-hero-texto .ans-eyebrow {
+        font-size: 0.72rem;
+        letter-spacing: 1.5px;
+        margin-bottom: 0.6rem;
+    }
+
+    .ans-hero h1 {
+        font-size: 2.1rem;
+        margin-bottom: 1rem;
+    }
+
+    .ans-subtitulo {
+        font-size: 1.02rem;
+        margin-bottom: 0;
+    }
+
+    .ans-cta-card h2 {
+        font-size: 1.45rem;
+    }
+
+    .ans-cta-lista {
+        margin-bottom: 1.3rem;
+    }
+
+    .ans-cta-card,
+    .ans-tarjeta {
+        padding: 1.8rem 1.4rem;
+    }
+
+    .ans-historia-tarjeta {
+        padding: 2.2rem 1.5rem;
+    }
+
+    .ans-historia h2,
+    .ans-final h2 {
+        font-size: 2rem;
+    }
+
+    .ans-historia p {
+        font-size: 1.05rem;
+        text-align: left;
+    }
+
+    .ans-info p {
+        text-align: left;
+    }
+
+    .ans-info h2 {
+        font-size: 2rem;
+    }
+
+    .ans-giro {
+        font-size: 1.1rem;
+        padding: 1.2rem 1.3rem;
+    }
+
+    .ans-final {
+        padding: 2.2rem 1.4rem;
+        margin-left: 1rem;
+        margin-right: 1rem;
+    }
+
+    .whatsapp-flotante {
+        width: 55px;
+        height: 55px;
+        bottom: 15px;
+        right: 15px;
+    }
+
+    .whatsapp-letrero {
+        font-size: 0.78rem;
+        padding: 0.5rem 0.8rem;
+        bottom: calc(100% + 12px);
+    }
+
+    .whatsapp-letrero::after {
+        right: 19px;
+    }
+}
+
+/* ==========================================================
+   AIRE Y ESPACIADO
+   Más separación entre secciones y tarjetas, menos bordes.
+   (Va al final para que mande sobre los ajustes anteriores)
+   ========================================================== */
+
+/* --- Ritmo vertical entre secciones --- */
+.ans-hero {
+    gap: 3rem;
+    padding-top: 3.5rem;
+    padding-bottom: 5rem;
+}
+
+.ans-historia {
+    padding-bottom: 6rem;
+}
+
+.ans-info {
+    padding: 6rem 0;
+    margin-bottom: 6rem;
+}
+
+.ans-info h2 {
+    margin-bottom: 3rem;
+}
+
+.ans-info-grid {
+    gap: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+.ans-final {
+    margin-bottom: 5rem;
+}
+
+/* --- Textos con más respiración --- */
+.ans-subtitulo {
+    line-height: 1.75;
+}
+
+.ans-historia p {
+    margin-bottom: 1.7rem;
+}
+
+.ans-giro {
+    margin: 3rem 0;
+}
+
+.ans-historia h2 {
+    margin-bottom: 2.5rem;
+}
+
+.ans-info .ans-tarjeta p {
+    margin-bottom: 1.2rem;
+}
+
+.ans-lista-check li {
+    margin-bottom: 1rem;
+}
+
+.ans-pasos li {
+    margin-bottom: 1.3rem;
+}
+
+.ans-final h2 {
+    margin-bottom: 1.4rem;
+}
+
+/* --- Bloque del calendario: sin recuadro dentro de recuadro --- */
+.ans-reserva-cabecera {
+    border: none;
+    background-color: rgba(253, 249, 247, 0.85);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1.8rem;
+}
+
+.ans-reserva {
+    padding: 2.5rem 2.5rem 2rem;
+}
+
+/* --- Letrero de WhatsApp que se oculta --- */
+.whatsapp-letrero {
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.whatsapp-letrero.letrero-oculto {
+    opacity: 0;
+    visibility: hidden;
+}
+
+@media (max-width: 992px) {
+    .ans-hero-fila {
+        gap: 2rem;
+    }
+}
+
+/* --- Móvil --- */
+@media (max-width: 600px) {
+    .solo-ordenador {
+        display: none;
+    }
+
+    /* Más margen a los lados: las tarjetas ya no tocan el borde */
+    .container {
+        padding: 0 1.25rem;
+    }
+
+    .ans-final {
+        margin-left: 1.25rem;
+        margin-right: 1.25rem;
+        padding: 2.5rem 1.5rem;
+        margin-bottom: 3.5rem;
+    }
+
+    /* Barra del logo más fina: deja más pantalla al contenido */
+    .barra-logo-in {
+        height: 60px;
+    }
+
+    .barra-logo img {
+        height: 44px;
+    }
+
+    .ans-hero {
+        gap: 2rem;
+        padding-top: 2rem;
+        padding-bottom: 3rem;
+    }
+
+    .ans-hero-fila {
+        gap: 1.5rem;
+    }
+
+    .ans-hero-texto {
+        padding: 2rem 1.5rem;
+    }
+
+    .ans-hero-texto .ans-eyebrow {
+        margin-bottom: 1rem;
+    }
+
+    .ans-hero h1 {
+        margin-bottom: 1.2rem;
+    }
+
+    /* El enlace "Sigue leyendo" sobra en móvil: se baja con el dedo */
+    .ans-seguir-leyendo {
+        display: none;
+    }
+
+    .ans-reserva {
+        padding: 1.5rem 0.75rem 1.2rem;
+    }
+
+    .ans-reserva-cabecera {
+        margin: 0 0.5rem 1.2rem;
+        padding: 1rem 1.2rem;
+    }
+
+    .ans-historia {
+        padding-bottom: 4rem;
+    }
+
+    .ans-historia-tarjeta {
+        padding: 2.5rem 1.6rem;
+    }
+
+    .ans-historia h2 {
+        margin-bottom: 2rem;
+    }
+
+    .ans-giro {
+        margin: 2.5rem 0;
+    }
+
+    .ans-info {
+        padding: 4.5rem 0;
+        margin-bottom: 4rem;
+    }
+
+    .ans-info h2 {
+        margin-bottom: 2.5rem;
+    }
+
+    .ans-info-grid {
+        gap: 2rem;
+    }
+
+    .ans-info .ans-tarjeta {
+        padding: 2rem 1.6rem;
+    }
+
+    .ans-sintomas-mini {
+        gap: 0.75rem;
+        margin: 1.8rem 0;
+    }
+
+    .ans-sintomas-mini div {
+        padding: 0.9rem 1rem;
+    }
+
+    .ans-final-grid {
+        gap: 2.2rem;
+    }
+
+    .ans-crisis {
+        margin-top: 3rem;
+    }
+}
+
+/* ==========================================================
+   ESTILO «PREMIUM» DE LAS LANDINGS
+   Mismos colores y fondo que la nueva página principal:
+   la consulta de fondo fija, paneles crema translúcidos,
+   franjas oscuras y detalles en roble.
+   Todo lo que cambia respecto a ansiedad.css está aquí.
+   ========================================================== */
+
+:root {
+    --espresso: #1E140D;
+    --nogal: #2A1D14;
+    --pizarra: #3A3E40;
+    --roble: #C8955A;
+    --roble-oscuro: #A0682E;
+    --roble-suave: rgba(200, 149, 90, 0.22);
+    --crema-texto: #F1E6D6;
+    --crema-suave: #D3C2AA;
+    --crema-panel: rgba(244, 236, 224, 0.88);
+    --texto-panel-claro: #3A2A1F;
+
+    --color-texto-oscuro: var(--texto-panel-claro);
+    --color-texto-suave: #5a4b41;
+}
+
+/* --- Fondo fijo: la consulta, oscurecida y difuminada --- */
+html {
+    background-color: var(--espresso);
+}
+
+body::before {
+    background-color: var(--espresso);
+    background-image:
+        linear-gradient(rgba(30, 20, 13, 0.5), rgba(30, 20, 13, 0.58)),
+        url('consulta-puerta-del-angel.webp');
+    background-size: cover;
+    background-position: center 45%;
+    filter: blur(2px);
+}
+
+/* --- Barra del logo: oscura translúcida con el logo en crema --- */
+.barra-logo {
+    background-color: rgba(26, 17, 11, 0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--roble-suave);
+    box-shadow: none;
+}
+
+.barra-logo img {
+    filter: brightness(0) invert(93%) sepia(14%) saturate(380%) hue-rotate(340deg);
+}
+
+/* --- Portada --- */
+.ans-hero-texto {
+    background: rgba(20, 13, 8, 0.42);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid var(--roble-suave);
+}
+
+.ans-hero-texto .ans-eyebrow {
+    color: var(--roble);
+    opacity: 1;
+}
+
+.ans-hero h1,
+.ans-hero-texto,
+.ans-subtitulo {
+    color: var(--crema-texto);
+}
+
+.ans-subtitulo strong {
+    color: #F8EEDF;
+}
+
+.ans-hero-foto img {
+    border-color: rgba(244, 236, 224, 0.92);
+    box-shadow: 0 0 0 1px var(--roble-suave), 0 14px 34px rgba(0, 0, 0, 0.45);
+}
+
+.ans-hero-foto figcaption {
+    background-color: rgba(244, 236, 224, 0.94);
+}
+
+.ans-hero-foto figcaption strong {
+    color: var(--texto-panel-claro);
+}
+
+.ans-seguir-leyendo {
+    background: rgba(20, 13, 8, 0.6);
+    border: 1px solid var(--roble-suave) !important;
+    color: var(--crema-texto);
+}
+
+/* --- Bloque del calendario: panel crema --- */
+.ans-reserva {
+    background-color: var(--crema-panel);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.ans-reserva-cabecera {
+    background-color: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(160, 104, 46, 0.25);
+}
+
+.ans-reserva .ans-cta-alternativa {
+    color: var(--texto-panel-claro);
+}
+
+/* --- Paneles crema (historia y cierre) --- */
+.ans-tarjeta,
+.ans-final {
+    background-color: var(--crema-panel);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.ans-eyebrow {
+    color: var(--roble-oscuro);
+}
+
+.ans-capital::first-letter {
+    color: var(--roble-oscuro);
+}
+
+.ans-giro {
+    border-left-color: var(--roble-oscuro);
+    background-color: rgba(160, 104, 46, 0.08);
+}
+
+.ans-giro strong,
+.ans-final strong {
+    color: #2A1D14;
+}
+
+.ans-historia .ans-nota-historia,
+.ans-crisis {
+    border-top-color: rgba(160, 104, 46, 0.3);
+}
+
+/* --- «En pocas palabras»: franja oscura translúcida con tarjetas crema --- */
+.ans-info {
+    background-color: rgba(42, 29, 20, 0.62);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(241, 230, 214, 0.1);
+    border-bottom: 1px solid rgba(241, 230, 214, 0.1);
+}
+
+.ans-info h2 {
+    color: var(--crema-texto);
+}
+
+.ans-info .ans-eyebrow-claro {
+    color: var(--roble);
+}
+
+.ans-info .ans-tarjeta {
+    background-color: rgba(244, 236, 224, 0.94);
+}
+
+.ans-info strong {
+    color: #2A1D14;
+}
+
+.ans-info h3 {
+    border-bottom-color: rgba(160, 104, 46, 0.3);
+}
+
+.ans-sintomas-mini div {
+    background-color: rgba(160, 104, 46, 0.08);
+}
+
+.ans-sintomas-mini i,
+.ans-icono {
+    color: var(--roble-oscuro);
+}
+
+.ans-cifra {
+    color: var(--roble-oscuro);
+}
+
+.ans-info .ans-dato-linea {
+    border-top-color: rgba(160, 104, 46, 0.25);
+}
+
+.ans-lista-check li::before {
+    background-color: rgba(160, 104, 46, 0.12);
+    color: var(--roble-oscuro);
+}
+
+.ans-fuentes {
+    color: var(--crema-suave);
+}
+
+/* --- Cierre --- */
+.ans-final-foto img {
+    border-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 0 1px rgba(160, 104, 46, 0.35), 0 16px 36px rgba(42, 29, 20, 0.3);
+}
+
+.ans-pasos li span {
+    background-color: var(--pizarra);
+    color: var(--crema-texto);
+}
+
+.ans-reserva-final {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.ans-reserva-final h3 {
+    border-top-color: rgba(160, 104, 46, 0.3);
+}
+
+.ans-crisis i {
+    color: var(--roble-oscuro);
+}
+
+/* --- Pie --- */
+.footer {
+    background-color: #150E09;
+    border-top: 1px solid var(--roble-suave);
+    color: var(--crema-suave);
+}
+
+/* --- Móvil --- */
+@media (max-width: 768px) {
+    body::before {
+        background-position: 35% center;
+    }
+}
+
+@media (max-width: 600px) {
+    .ans-hero-foto {
+        background-color: rgba(244, 236, 224, 0.92);
+    }
+
+    .ans-hero-foto figcaption {
+        background: none;
+    }
+}

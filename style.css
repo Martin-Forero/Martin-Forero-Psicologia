@@ -44,14 +44,10 @@ body {
     color: var(--color-texto-oscuro);
     line-height: 1.6;
 
-    /* CAMBIO: Aumentado de 140px a 180px para dar espacio al logo que sobresale por debajo */
-    padding-top: 180px;
-    /* text-align: justify; REMOVIDO: Causaba desconfiguración global */
-}
-
-p {
+    /* CAMBIO: Padding ajustado para Top-bar (30px) + Navbar (110px) = 140px */
+    padding-top: 140px;
     text-align: justify;
-    /* Justificamos solo párrafos para mayor legibilidad sin romper el diseño */
+    /* Justificar texto globalmente */
 }
 
 /* --- REGLA CORREGIDA: FONDO FIJO OPTIMIZADO --- */
@@ -238,8 +234,7 @@ h4 {
 }
 
 .logo {
-    height: 140%;
-    /* Ajustado: Sigue sobresaliendo pero de forma más controlada */
+    height: 155%;
 }
 
 .logo a {
@@ -323,18 +318,14 @@ h4 {
     font-weight: 300;
     color: var(--color-blanco);
     text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
-    text-align: center;
-    /* Restaurar centrado */
 }
 
 /* --- SECCIÓN: ¿QUIÉN SOY? --- */
 .quien-soy-grid {
     display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    /* Más equilibrado que el 2fr anterior */
-    gap: 4rem;
-    align-items: flex-start;
-    /* Alineación superior para un look más profesional */
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    align-items: center;
 }
 
 /* **[CAMBIO 1] NUEVO: Contenedor de texto para aplicar el margen interior (padding) si está en un recuadro** */
@@ -410,12 +401,6 @@ h4 {
     border-radius: 10px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     text-align: center;
-    /* Mantenemos el centrado del contenedor */
-}
-
-.card p {
-    text-align: center;
-    /* Forzar centrado del texto interior, sobrescribiendo p general */
 }
 
 .card-icon {
@@ -441,7 +426,15 @@ h4 {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.servicio-item:hover {
+/* Solo se mueven las tarjetas que llevan a una landing page */
+.servicio-enlace {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.servicio-enlace:hover {
     transform: translateY(-5px);
     box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
 }
@@ -554,8 +547,6 @@ h4 {
     margin-bottom: 1.5rem;
     font-style: italic;
     color: #666;
-    text-align: center;
-    /* Restaurar centrado */
 }
 
 .tarifa-lista {
@@ -840,8 +831,6 @@ h4 {
     color: var(--color-texto-oscuro);
     margin-bottom: 1.5rem;
     font-family: 'Lora', serif;
-    text-align: center;
-    /* Restaurar centrado frente al justificado global */
 }
 
 .testimonial-author {
@@ -906,29 +895,6 @@ h4 {
     background-color: var(--color-blanco);
 }
 
-/* --- FOOTER Y CONTACTO (ALINEACIÓN) --- */
-.footer {
-    text-align: center;
-    padding: 2rem 0;
-    background-color: rgba(58, 71, 77, 0.05);
-    /* Margen suave si es necesario */
-}
-
-.footer p {
-    text-align: center;
-    /* Sobrescribe justify global */
-    margin-bottom: 0.5rem;
-}
-
-.info-contacto {
-    text-align: center;
-}
-
-.info-contacto p {
-    text-align: center;
-    /* Eliminado el display: flex porque rompía el responsive al evitar el salto de línea en direcciones largas */
-}
-
 
 /* --- TAREA 3: RESPONSIVE DESIGN (TABLETS) --- */
 @media (max-width: 992px) {
@@ -990,20 +956,11 @@ h4 {
         margin-left: 0;
     }
 
-    /* AJUSTE LOGO MÓVIL: Evita que desborde demasiado y tape el contenido o menú */
-    .logo {
-        height: 85px;
-    }
-
+    /* CAMBIOS: Ajustes para una barra de navegación móvil más delgada */
     .navbar {
         padding: 0;
         height: 70px;
-        overflow: visible !important;
-        /* Asegurar que el menú se vea */
-    }
-
-    .nav-container {
-        overflow: visible !important;
+        /* Altura ajustada para móvil */
     }
 
     .navbar .nav-container.container {
@@ -1014,16 +971,14 @@ h4 {
     .nav-menu {
         display: none;
         position: absolute;
-        /* AJUSTE: Top 70px para que empiece justo debajo de la navbar móvil */
-        top: 70px;
+        /* CAMBIO: Ajustado 'top' a la nueva altura total (30px + 70px) */
+        top: 100px;
         left: 0;
         width: 100%;
-        background-color: rgba(58, 71, 77, 0.95);
-        backdrop-filter: blur(8px);
+        background-color: rgba(58, 71, 77, 0.9);
+        backdrop-filter: blur(5px);
         flex-direction: column;
         border-top: 1px solid var(--color-melocoton);
-        z-index: 2000;
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
     }
 
     .nav-menu li {
@@ -1303,5 +1258,938 @@ h4 {
         right: 65px;
         /* Ajustamos la etiqueta para que no se pegue al borde en móvil */
         font-size: 0.8rem;
+    }
+}
+/* --- ENLACES LEGALES DEL FOOTER --- */
+.footer-legal {
+    margin-top: 0.8rem;
+    font-size: 0.9rem;
+}
+
+.footer-legal a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+/* --- PÁGINAS LEGALES (aviso legal y política de privacidad) --- */
+.legal-texto {
+    max-width: 900px;
+    /* Compensa el espacio de la cabecera fija (en estas páginas no hay header de portada) */
+    margin-top: -6rem;
+}
+
+.legal-texto h1 {
+    font-size: 2.4rem;
+    text-align: center;
+}
+
+.legal-texto h2 {
+    font-size: 1.5rem;
+    text-align: left;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.legal-texto p,
+.legal-texto li {
+    margin-bottom: 0.8rem;
+}
+
+.legal-texto ul {
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.legal-texto a {
+    color: var(--color-verde-principal);
+}
+
+.legal-actualizado {
+    text-align: center;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+/* ==========================================================
+   PROPUESTA «PREMIUM»: la web original, pulida.
+   Mismas montañas, colores y estructura; más finura y orden.
+   Todo lo que cambia respecto a style.css está en este bloque.
+   ========================================================== */
+
+/* --- 1. Lectura más cómoda: texto a la izquierda y con más interlineado --- */
+html,
+body {
+    text-align: left;
+    line-height: 1.75;
+}
+
+.quien-soy-texto p {
+    text-align: left;
+}
+
+/* --- 2. Menú más fino y elegante --- */
+.navbar {
+    background-color: rgba(253, 249, 247, 0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(74, 60, 50, 0.08);
+}
+
+.nav-menu a {
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+}
+
+.nav-menu a:hover {
+    color: var(--color-naranja-quemado);
+}
+
+/* --- 3. Portada: título sobre un velo suave, como en las landings --- */
+.header {
+    background: none;
+    box-shadow: none;
+}
+
+.header-content {
+    background: rgba(58, 71, 77, 0.32);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 16px;
+    padding: 2.4rem 3rem;
+}
+
+.header h1 {
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.header p {
+    font-size: 1.2rem;
+    line-height: 1.7;
+}
+
+/* --- 4. Secciones: efecto cristal esmerilado y bordes unificados --- */
+.seccion {
+    background-color: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(74, 60, 50, 0.10);
+    padding: 5rem 3rem;
+    margin-bottom: 3rem;
+}
+
+#contacto {
+    background-color: rgba(255, 255, 255, 0.82);
+}
+
+.seccion-clara-con-fondo {
+    background-color: rgba(92, 116, 87, 0.9);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(74, 60, 50, 0.12);
+    padding: 5rem 0;
+    margin-bottom: 3rem;
+}
+
+/* Títulos de sección: más ligeros y con una línea fina debajo */
+h2 {
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+.seccion h2::after,
+.seccion-clara-con-fondo h2::after {
+    content: '';
+    display: block;
+    width: 48px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--color-naranja-quemado);
+    margin: 1.1rem auto 0;
+}
+
+.seccion-clara-con-fondo h2::after {
+    background-color: var(--color-melocoton);
+}
+
+/* --- 5. Iconos de línea fina (sustituyen a los dibujos rellenos) --- */
+.icono-linea {
+    width: 36px;
+    height: 36px;
+    display: block;
+    margin: 0 auto 0.9rem;
+    color: var(--color-naranja-quemado);
+}
+
+.card-icono {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 1.2rem;
+}
+
+/* --- 6. Especialidades --- */
+.card {
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    padding: 3rem 2.5rem;
+}
+
+.card h3 {
+    font-weight: 500;
+}
+
+.card p {
+    line-height: 1.75;
+    color: #5a4b41;
+}
+
+/* --- 7. Servicios: tarjetas finas, sin bordes gruesos --- */
+.servicios-grid {
+    gap: 1.1rem;
+}
+
+.servicio-item {
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(92, 116, 87, 0.22);
+    border-radius: 14px;
+    padding: 2rem 1rem 1.6rem;
+}
+
+.servicio-item span {
+    font-family: 'Lora', serif;
+    font-weight: 500;
+    font-size: 1.05rem;
+}
+
+.servicio-enlace:hover {
+    border-color: var(--color-naranja-quemado);
+    box-shadow: 0 14px 30px rgba(74, 60, 50, 0.12);
+}
+
+/* --- 8. Foto: marco más fino --- */
+.quien-soy-img img {
+    border: 5px solid var(--color-blanco);
+    box-shadow: 0 0 0 1px rgba(92, 116, 87, 0.35), 0 18px 40px rgba(74, 60, 50, 0.18);
+}
+
+/* --- 9. Botones: misma forma, más aire y tipografía cuidada --- */
+.btn,
+.btn-tarifa {
+    border-radius: 8px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    padding: 0.95rem 1.8rem;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover,
+.btn-tarifa:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(74, 60, 50, 0.15);
+}
+
+/* Fallo corregido: el botón de «Primera Sesión» tenía el texto casi invisible */
+.btn.btn-tarifa:not(.btn-primary) {
+    background-color: var(--color-naranja-quemado);
+    border-color: var(--color-naranja-quemado);
+    color: var(--color-blanco);
+}
+
+.btn.btn-tarifa:not(.btn-primary):hover {
+    background-color: #c9614b;
+    border-color: #c9614b;
+}
+
+/* --- 10. Tarifas --- */
+.tarifa-card {
+    border-radius: 14px;
+    border: 1px solid rgba(92, 116, 87, 0.18);
+    box-shadow: 0 12px 30px rgba(74, 60, 50, 0.08);
+    overflow: hidden;
+}
+
+.tarifa-card.destacado {
+    border: 1px solid var(--color-verde-principal);
+}
+
+.etiqueta-destacada {
+    font-weight: 500;
+    letter-spacing: 2px;
+    padding: 6px;
+}
+
+.precio {
+    font-weight: 600;
+}
+
+/* --- 11. Testimonios --- */
+.carousel-track-container {
+    border-radius: 14px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.12);
+}
+
+.testimonial-text {
+    line-height: 1.85;
+}
+
+/* --- 12. Contacto: el aviso de la consulta gratuita, más discreto --- */
+.oferta-informativa {
+    border-width: 1px !important;
+    border-radius: 12px !important;
+}
+
+/* --- 13. Botón flotante de reserva: terracota (antes azul) y texto sereno --- */
+.calendly-flotante {
+    background-color: var(--color-naranja-quemado);
+}
+
+.tooltip-texto {
+    font-weight: 600;
+}
+
+/* --- 14. Ventanas de «Mi historia» y «Formación» --- */
+.modal-content {
+    border-radius: 16px;
+}
+
+/* --- Móvil --- */
+@media (max-width: 768px) {
+    .header-content {
+        padding: 1.6rem 1.3rem;
+        margin: 0 1rem;
+    }
+
+    .header p {
+        font-size: 1.05rem;
+    }
+
+    .seccion {
+        padding: 3.5rem 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .seccion-clara-con-fondo {
+        padding: 3.5rem 0;
+        margin-bottom: 2rem;
+    }
+
+    .servicio-item {
+        padding: 1.4rem 0.8rem 1.2rem;
+    }
+
+    .icono-linea {
+        width: 30px;
+        height: 30px;
+    }
+
+    .card {
+        padding: 2.2rem 1.6rem;
+    }
+}
+
+/* ==========================================================
+   TEMA «CONSULTA»: colores sacados del despacho
+   espresso (alfombra) · nogal (mueble) · pizarra (sillones)
+   roble (madera) · ámbar (lámpara) · crema (paredes)
+   ========================================================== */
+
+:root {
+    --espresso: #1E140D;
+    --nogal: #2A1D14;
+    --nogal-tarjeta: #261A12;
+    --pizarra: #3A3E40;
+    --roble: #C8955A;
+    --roble-suave: rgba(200, 149, 90, 0.22);
+    --ambar: #D88821;
+    --crema-texto: #F1E6D6;
+    --crema-suave: #D3C2AA;
+    --veta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1800' height='1800'%3E%3Cfilter id='v'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0016 0.06' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.80  0 0 0 0 0.60  0 0 0 0 0.38  1.2 0 0 0 -0.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23v)' opacity='0.14'/%3E%3C/svg%3E");
+
+    /* Variables de la web original reasignadas */
+    --color-texto-oscuro: var(--crema-texto);
+    --color-navbar: var(--nogal);
+    --color-montana-oscura: #150E09;
+}
+
+html {
+    background-color: var(--espresso);
+    background-image: var(--veta);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+html,
+body {
+    color: var(--crema-texto);
+}
+
+/* --- Portada: la consulta de fondo, oscurecida, difuminada y fundida con el espresso --- */
+body::before {
+    position: absolute;
+    height: calc(100vh + 60px);
+    background-color: var(--espresso);
+    background-image:
+        linear-gradient(to bottom, rgba(30, 20, 13, 0.55) 0%, rgba(30, 20, 13, 0.62) 55%, var(--espresso) 100%),
+        url('consulta-puerta-del-angel.webp');
+    background-size: cover;
+    background-position: center 45%;
+    filter: blur(2px);
+}
+
+.header.header-consulta {
+    height: auto;
+    min-height: calc(82vh - 140px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3.5rem 1rem 5rem;
+    margin-bottom: 1rem;
+    background: none;
+    box-shadow: none;
+}
+
+.header-consulta .header-content {
+    max-width: 760px;
+    background: rgba(20, 13, 8, 0.42);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid var(--roble-suave);
+    border-radius: 16px;
+    padding: 2.8rem 3.2rem;
+}
+
+.header-consulta h1 {
+    font-size: 3.2rem;
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+}
+
+.hero-lema {
+    font-size: 1.35rem !important;
+    font-weight: 400 !important;
+    line-height: 1.55;
+    margin-bottom: 1.1rem;
+}
+
+.hero-lema strong {
+    color: var(--crema-texto);
+}
+
+.hero-credencial {
+    font-size: 0.95rem !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.3px;
+    color: var(--crema-suave) !important;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--roble-suave);
+    max-width: 520px;
+    margin: 0 auto 1.9rem;
+}
+
+.sin-corte {
+    white-space: nowrap;
+}
+
+.hero-btn {
+    display: inline-block;
+    text-shadow: none;
+    box-shadow: 0 8px 22px rgba(226, 114, 91, 0.35);
+}
+
+/* --- Barra de navegación --- */
+.navbar {
+    background-color: rgba(26, 17, 11, 0.55);
+    border-bottom: 1px solid var(--roble-suave);
+}
+
+.logo-img {
+    filter: brightness(0) invert(93%) sepia(14%) saturate(380%) hue-rotate(340deg);
+}
+
+.nav-menu a {
+    color: var(--crema-texto);
+}
+
+.nav-menu a:hover {
+    color: var(--ambar);
+}
+
+/* --- Secciones de nogal con filo de roble --- */
+.seccion,
+#contacto {
+    background-color: rgba(42, 29, 20, 0.92);
+    background-image: var(--veta);
+    background-size: cover;
+    background-repeat: no-repeat;
+    border: 1px solid var(--roble-suave);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* Franjas alternas en el gris pizarra de los sillones */
+.seccion-clara-con-fondo {
+    background-color: var(--pizarra);
+    border: 1px solid rgba(241, 230, 214, 0.08);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.seccion-clara-con-fondo h2 {
+    color: var(--crema-texto);
+}
+
+.seccion h2::after,
+.seccion-clara-con-fondo h2::after {
+    background-color: var(--roble);
+    height: 1px;
+}
+
+strong {
+    color: #F8EEDF;
+}
+
+.quien-soy-texto p {
+    color: var(--crema-texto);
+}
+
+.quien-soy-img img {
+    border-color: var(--nogal-tarjeta);
+    box-shadow: 0 0 0 1px var(--roble), 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* --- Especialidades --- */
+.card {
+    background-color: var(--nogal-tarjeta);
+    border: 1px solid var(--roble-suave);
+    box-shadow: none;
+}
+
+.card h3 {
+    color: var(--crema-texto);
+}
+
+.card p {
+    color: var(--crema-suave);
+}
+
+/* --- Iconos en roble --- */
+.icono-linea {
+    color: var(--roble);
+}
+
+/* --- Servicios --- */
+.servicio-item {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--roble-suave);
+}
+
+.servicio-item span {
+    color: var(--crema-texto);
+}
+
+.servicio-enlace:hover {
+    border-color: var(--color-naranja-quemado);
+    background-color: rgba(226, 114, 91, 0.07);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* --- Testimonios --- */
+.carousel-track-container {
+    background-color: var(--nogal-tarjeta);
+    border: 1px solid var(--roble-suave);
+}
+
+.testimonial-text {
+    color: var(--crema-texto);
+}
+
+.testimonial-author {
+    color: var(--roble);
+}
+
+/* --- Tarifas --- */
+.tarifa-card {
+    background-color: var(--nogal-tarjeta);
+    border: 1px solid var(--roble-suave);
+    box-shadow: none;
+}
+
+.tarifa-card.destacado {
+    border: 1px solid var(--roble);
+}
+
+.etiqueta-destacada {
+    background-color: var(--pizarra);
+    color: var(--crema-texto);
+}
+
+.tarifa-header {
+    background-color: rgba(200, 149, 90, 0.06);
+    border-bottom: 1px solid var(--roble-suave);
+}
+
+.tarifa-card:not(:first-child) .precio {
+    color: var(--roble);
+}
+
+.duracion,
+.tarifa-body p {
+    color: var(--crema-suave);
+}
+
+.tarifa-lista li {
+    color: var(--crema-texto);
+}
+
+.tarifa-lista li i {
+    color: var(--roble);
+}
+
+.btn-tarifa.btn-primary,
+.btn-secundario {
+    background-color: var(--pizarra);
+    border-color: var(--pizarra);
+    color: var(--crema-texto);
+}
+
+.btn-tarifa.btn-primary:hover,
+.btn-secundario:hover {
+    background-color: #474C4E;
+    border-color: #474C4E;
+}
+
+/* --- Contacto --- */
+.oferta-informativa {
+    background-color: rgba(200, 149, 90, 0.06) !important;
+    border: 1px solid var(--roble) !important;
+    color: var(--crema-texto) !important;
+}
+
+.info-contacto {
+    border-top-color: var(--roble-suave) !important;
+}
+
+/* --- Ventanas de «Mi historia» y «Formación» --- */
+.modal-content {
+    background-color: var(--nogal-tarjeta);
+    color: var(--crema-texto);
+    border: 1px solid var(--roble-suave);
+}
+
+.modal-content h4 {
+    color: var(--roble);
+    border-bottom-color: var(--roble-suave);
+}
+
+.modal-close {
+    color: var(--crema-texto);
+}
+
+/* --- Pie --- */
+.footer {
+    background-color: #150E09;
+    border-top: 1px solid var(--roble-suave);
+    color: var(--crema-suave);
+}
+
+/* --- Botón flotante --- */
+.tooltip-texto {
+    background-color: var(--nogal-tarjeta);
+    color: var(--crema-texto);
+    border: 1px solid var(--roble-suave);
+}
+
+.tooltip-texto::after {
+    border-color: transparent transparent transparent var(--nogal-tarjeta);
+}
+
+/* --- Móvil --- */
+@media (max-width: 768px) {
+    body::before {
+        background-image:
+            linear-gradient(to bottom, rgba(30, 20, 13, 0.55) 0%, rgba(30, 20, 13, 0.62) 55%, var(--espresso) 100%),
+            url('consulta-puerta-del-angel.webp');
+        background-position: 35% center;
+    }
+
+    .nav-menu {
+        background-color: rgba(26, 17, 11, 0.97);
+        border-top: 1px solid var(--roble-suave);
+    }
+
+    .header.header-consulta {
+        min-height: 0;
+        height: auto;
+        padding: 2.5rem 1rem 3.5rem;
+    }
+
+    .header-consulta .header-content {
+        margin: 0;
+        padding: 2rem 1.4rem;
+    }
+
+    .header-consulta h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero-lema {
+        font-size: 1.1rem !important;
+    }
+
+    .hero-credencial {
+        font-size: 0.85rem !important;
+    }
+
+    .hero-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .tooltip-texto {
+        display: none;
+    }
+}
+
+/* ==========================================================
+   FONDO FIJO DE LA CONSULTA + PANELES CON CONTRASTE
+   La foto del despacho queda fija detrás de toda la página
+   (como las montañas en la web original) y el contenido se
+   desliza por encima, alternando paneles claros y oscuros.
+   ========================================================== */
+
+:root {
+    --texto-panel-claro: #3A2A1F;
+    --roble-oscuro: #A0682E;
+    --crema-panel: rgba(244, 236, 224, 0.88);
+}
+
+/* --- Fondo fijo --- */
+body::before {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-image:
+        linear-gradient(rgba(30, 20, 13, 0.5), rgba(30, 20, 13, 0.58)),
+        url('consulta-puerta-del-angel.webp');
+    background-size: cover;
+    background-position: center 45%;
+    filter: blur(2px);
+}
+
+/* --- Paneles claros: crema translúcida con texto oscuro --- */
+.seccion,
+#contacto {
+    --color-texto-oscuro: var(--texto-panel-claro);
+    background-color: var(--crema-panel);
+    background-image: none;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    color: var(--texto-panel-claro);
+}
+
+.seccion strong {
+    color: #2A1D14;
+}
+
+.seccion h2::after {
+    background-color: var(--roble-oscuro);
+}
+
+.seccion .quien-soy-texto p {
+    color: var(--texto-panel-claro);
+}
+
+.seccion .icono-linea {
+    color: var(--roble-oscuro);
+}
+
+/* Servicios sobre el panel claro */
+.seccion .servicio-item {
+    background-color: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(160, 104, 46, 0.25);
+}
+
+.seccion .servicio-item span {
+    color: var(--texto-panel-claro);
+}
+
+.seccion .servicio-enlace:hover {
+    background-color: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 14px 30px rgba(74, 60, 50, 0.18);
+}
+
+/* Tarifas: tarjetas oscuras sobre el panel claro, para que resalten */
+.tarifa-card {
+    --color-texto-oscuro: var(--crema-texto);
+}
+
+.tarifa-card strong {
+    color: #F8EEDF;
+}
+
+/* Contacto: el aviso de la consulta gratuita, claro y legible */
+#contacto .oferta-informativa {
+    background-color: rgba(255, 255, 255, 0.55) !important;
+    border: 1px solid var(--roble-oscuro) !important;
+    color: var(--texto-panel-claro) !important;
+}
+
+#contacto .info-contacto {
+    border-top-color: rgba(160, 104, 46, 0.3) !important;
+}
+
+/* --- Franjas oscuras semitransparentes con tarjetas claras --- */
+.seccion-clara-con-fondo {
+    background-color: rgba(42, 29, 20, 0.62);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(241, 230, 214, 0.12);
+}
+
+.seccion-clara-con-fondo .card,
+.seccion-clara-con-fondo .carousel-track-container {
+    --color-texto-oscuro: var(--texto-panel-claro);
+    background-color: rgba(244, 236, 224, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.seccion-clara-con-fondo .card h3 {
+    color: var(--texto-panel-claro);
+}
+
+.seccion-clara-con-fondo .card p {
+    color: #5a4b41;
+}
+
+.seccion-clara-con-fondo .icono-linea {
+    color: var(--roble-oscuro);
+}
+
+.seccion-clara-con-fondo .testimonial-text {
+    color: var(--texto-panel-claro);
+}
+
+.seccion-clara-con-fondo .testimonial-author {
+    color: var(--roble-oscuro);
+}
+
+/* --- «¿Quién soy?»: retrato recortado en sepia sobre el panel crema --- */
+.quien-soy-img img.retrato-recortado {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    max-width: 360px;
+    filter: drop-shadow(0 18px 28px rgba(42, 29, 20, 0.28));
+    -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+}
+
+@media (max-width: 768px) {
+    body::before {
+        background-image:
+            linear-gradient(rgba(30, 20, 13, 0.5), rgba(30, 20, 13, 0.58)),
+            url('consulta-puerta-del-angel.webp');
+        background-position: 35% center;
+    }
+
+    .quien-soy-img img.retrato-recortado {
+        max-width: 280px;
+    }
+}
+
+/* ==========================================================
+   AJUSTES: tarifas con colores invertidos y retrato más alto
+   ========================================================== */
+
+/* --- Tarifas: panel oscuro semitransparente y tarjetas crema --- */
+#tarifas {
+    --color-texto-oscuro: var(--crema-texto);
+    background-color: rgba(42, 29, 20, 0.62);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(241, 230, 214, 0.12);
+    color: var(--crema-texto);
+}
+
+#tarifas h2::after {
+    background-color: var(--roble);
+}
+
+#tarifas .tarifa-card {
+    --color-texto-oscuro: var(--texto-panel-claro);
+    background-color: rgba(244, 236, 224, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: var(--texto-panel-claro);
+}
+
+#tarifas .tarifa-card.destacado {
+    border: 1px solid var(--roble-oscuro);
+}
+
+#tarifas .tarifa-header {
+    background-color: rgba(160, 104, 46, 0.07);
+    border-bottom: 1px solid rgba(160, 104, 46, 0.2);
+}
+
+#tarifas .tarifa-card:not(:first-child) .precio {
+    color: var(--roble-oscuro);
+}
+
+#tarifas .duracion,
+#tarifas .tarifa-body p {
+    color: #6b5a4c;
+}
+
+#tarifas .tarifa-lista li {
+    color: var(--texto-panel-claro);
+}
+
+#tarifas .tarifa-lista li i {
+    color: var(--roble-oscuro);
+}
+
+#tarifas .tarifa-card strong {
+    color: #2A1D14;
+}
+
+/* --- «¿Quién soy?»: retrato subido para alinearlo con el texto --- */
+.quien-soy-img {
+    align-self: start;
+}
+
+.quien-soy-img img.retrato-recortado {
+    /* La imagen tiene un margen transparente arriba; se compensa para que la cabeza quede a la altura del texto */
+    margin-top: -2.5rem;
+}
+
+@media (max-width: 768px) {
+    .quien-soy-img img.retrato-recortado {
+        margin-top: -1.5rem;
+        margin-bottom: -2.5rem;
+    }
+}
+
+/* Páginas legales: la línea bajo los títulos, alineada con ellos */
+.legal-texto h2::after {
+    margin-left: 0;
+}
+
+/* Menú móvil: pegado a la barra (sin franja intermedia) y más transparente */
+@media (max-width: 768px) {
+    .nav-menu {
+        top: 100%;
+        background-color: rgba(26, 17, 11, 0.88);
+        border-top: 1px solid var(--roble-suave);
+        box-shadow: 0 18px 30px rgba(0, 0, 0, 0.35);
     }
 }

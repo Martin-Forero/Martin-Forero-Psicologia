@@ -680,20 +680,10 @@
             var final = document.querySelector(".ans-final");
             if (!letrero || !final) return;
             var movil = window.matchMedia("(max-width: 768px)");
-            var boton = document.querySelector(".whatsapp-flotante");
-            var calendario = document.getElementById("reserva-final");
             function actualizar() {
-                if (!movil.matches) {
-                    letrero.classList.remove("letrero-oculto");
-                    if (boton) boton.classList.remove("whatsapp-apartado");
-                    return;
-                }
+                if (!movil.matches) { letrero.classList.remove("letrero-oculto"); return; }
                 var enFinal = final.getBoundingClientRect().top < window.innerHeight * 0.6;
-                /* Mientras el calendario ocupa la pantalla, el botón y el letrero se apartan para no taparlo */
-                var c = calendario ? calendario.getBoundingClientRect() : null;
-                var enCalendario = c && c.top < window.innerHeight * 0.85 && c.bottom > 140;
-                letrero.classList.toggle("letrero-oculto", !enFinal || enCalendario);
-                if (boton) boton.classList.toggle("whatsapp-apartado", !!enCalendario);
+                letrero.classList.toggle("letrero-oculto", !enFinal);
             }
             window.addEventListener("scroll", actualizar, { passive: true });
             window.addEventListener("resize", actualizar);

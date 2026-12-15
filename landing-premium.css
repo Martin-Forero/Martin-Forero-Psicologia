@@ -2812,35 +2812,6 @@ body::before {
     max-width: 380px;
 }
 
-/* --- Calendario en móvil: más ancho y sin el botón de WhatsApp encima --- */
-.whatsapp-flotante {
-    transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-.whatsapp-flotante.whatsapp-apartado {
-    opacity: 0;
-    transform: translateY(20px);
-    pointer-events: none;
-}
-
-@media (max-width: 600px) {
-    .ans-final {
-        margin-left: 0.75rem;
-        margin-right: 0.75rem;
-    }
-
-    .ans-reserva-final {
-        margin-left: -1.5rem;
-        margin-right: -1.5rem;
-        width: auto;
-    }
-
-    .ans-reserva-final h3 {
-        margin-left: 1.5rem;
-        margin-right: 1.5rem;
-    }
-}
-
 /* Ajustes propios de la landing */
 .modal-content h3 {
     font-size: 1.8rem;

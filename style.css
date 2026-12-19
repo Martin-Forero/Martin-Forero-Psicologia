@@ -2216,6 +2216,13 @@ body::before {
     margin-bottom: 1.3rem;
 }
 
+.header-consulta .hero-subtitulo {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    max-width: 720px;
+    margin: 0 auto 1.3rem;
+}
+
 /* ==========================================================
    RESEÑAS EN DOCTORALIA Y GOOGLE
    ========================================================== */
@@ -2308,6 +2315,10 @@ body::before {
 @media (max-width: 768px) {
     .header-consulta h1.hero-titulo {
         font-size: 1.75rem;
+    }
+
+    .header-consulta .hero-subtitulo {
+        font-size: 1.05rem;
     }
 
     .hero-marca {

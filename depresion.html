@@ -4,21 +4,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Ads: modo de consentimiento (todo denegado hasta que la persona acepte) -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('consent', 'default', {
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            analytics_storage: 'denied',
+            wait_for_update: 500
+        });
+        try {
+            if (localStorage.getItem('consentimiento_cookies') === 'aceptado') {
+                gtag('consent', 'update', {
+                    ad_storage: 'granted',
+                    ad_user_data: 'granted',
+                    analytics_storage: 'granted'
+                });
+            }
+        } catch (e) { }
+        // Página de salud mental: sin personalización de anuncios (remarketing)
+        gtag('set', 'allow_ad_personalization_signals', false);
+    </script>
+    <!-- Google tag (gtag.js) de Google Ads -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18499235802"></script>
+    <script>
+        gtag('js', new Date());
+        gtag('config', 'AW-18499235802');
+    </script>
     <title>Psicólogo para la depresión en Puerta del Ángel (Madrid) | Martín-Forero · Psicología</title>
     <meta name="description"
-        content="¿Todo te pesa y nada te ilusiona? La depresión no es pereza y tiene tratamiento. Psicólogo General Sanitario en Puerta del Ángel (Latina, Madrid). Primera consulta informativa gratuita de 30 minutos.">
+        content="Psicólogo para la depresión en Puerta del Ángel (Madrid). La depresión tiene tratamiento. Psicólogo General Sanitario en Puerta del Ángel (Latina, Madrid). Primera consulta informativa gratuita de 30 minutos.">
     <link rel="canonical" href="https://martinforeropsicologia.es/depresion.html">
 
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_ES">
     <meta property="og:site_name" content="Martín-Forero · Psicología">
-    <meta property="og:title" content="No es pereza. Es que todo pesa demasiado.">
+    <meta property="og:title" content="Te cuesta todo aunque «no tengas motivos». Se llama depresión, y tiene tratamiento.">
     <meta property="og:description"
         content="La depresión tiene tratamiento. Primera consulta informativa gratuita con Jorge Martín-Forero, psicólogo en Puerta del Ángel (Madrid).">
     <meta property="og:url" content="https://martinforeropsicologia.es/depresion.html">
     <meta property="og:image" content="https://martinforeropsicologia.es/foto-perfil-1024x1024.webp">
 
-    <!-- Estilo «premium», compartido con la landing de ansiedad (el estilo anterior sigue en ansiedad.css) -->
+    <!-- Estilo «premium», igual que la nueva página principal (el estilo anterior sigue en ansiedad.css) -->
     <link rel="stylesheet" href="landing-premium.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,6 +58,78 @@
         rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Qué pasa en la primera consulta gratuita?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es una primera visita de 30 minutos, en persona y sin compromiso, en la consulta de Puerta del Ángel. Me cuentas qué te está pasando, te explico cómo lo trabajaríamos y resuelvo tus dudas. Después decides con calma si quieres empezar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánto cuesta la terapia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La primera consulta es gratuita. Después, cada sesión dura 50 minutos y cuesta 60 €."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Es presencial u online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Las dos opciones. La consulta está en la C/ de la Milagrosa, 4 (Puerta del Ángel), junto al metro Alto de Extremadura. Si te viene mejor, las sesiones también pueden ser online, por videollamada. La primera consulta gratuita es presencial."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuántas sesiones voy a necesitar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depende de cada persona y de lo que haya detrás de la depresión, así que no te daré una cifra cerrada sin conocerte. Lo que sí hago es revisar contigo cada cierto tiempo cómo vas, para que sepas en qué punto estás. Y cuando ya no me necesitas, te lo digo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué se siente en una sesión de EMDR? ¿Voy a perder el control?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Estás despierto y consciente en todo momento: no es hipnosis. Antes de trabajar ningún recuerdo te enseño herramientas para calmarte, y puedes parar cuando quieras."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Es confidencial?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Todo lo que hablamos está protegido por el secreto profesional y por la normativa de protección de datos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Tengo que dejar la medicación?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Como psicólogo no receto ni retiro medicación: eso lo decide tu médico. La terapia es compatible con el tratamiento que ya tengas y, si te parece útil, puedo coordinarme con él."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Trabajas con seguros médicos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. No trabajo con compañías de seguros: la terapia es privada, con el precio indicado arriba."
+      }
+    }
+  ]
+}
+    </script>
 </head>
 
 <body>
@@ -51,44 +153,35 @@
         <div class="container barra-logo-in">
             <!-- Logo sin enlace: desde la landing no se vuelve a la página principal -->
             <img src="logo-jmf-recortado.webp" alt="Martín-Forero · Psicología">
-            <a href="#reserva" class="barra-logo-btn">Reservar cita gratuita</a>
+            <a href="#reserva-final" class="barra-logo-btn">Reservar cita gratuita</a>
         </div>
     </header>
 
     <main>
 
-        <!-- ===== 1. HERO: TÍTULO + CALENDARIO DE RESERVA ===== -->
+        <!-- ===== 1. HERO: TÍTULO + FOTO ===== -->
         <section class="ans-hero container">
             <div class="ans-hero-fila">
             <div class="ans-hero-texto">
-                <p class="ans-eyebrow">Psicólogo para la depresión<span class="solo-ordenador"> en Puerta del Ángel (Madrid)</span></p>
-                <h1>No es pereza.<br>Es que todo pesa&nbsp;demasiado.</h1>
-                <p class="ans-subtitulo">Hola, soy <strong>Jorge Martín-Forero</strong>, psicólogo sanitario en
-                    Puerta del Ángel (Latina). Acompaño a adolescentes y adultos que sienten que han perdido las
-                    ganas, la energía o el color de las cosas. La depresión tiene tratamiento: vamos a buscar juntos
-                    la forma de salir de ahí.</p>
+                <h1>Te cuesta todo aunque «no tengas motivos».<br>Se llama depresión, y tiene&nbsp;tratamiento.</h1>
+                <p class="ans-subtitulo">Soy <strong>Jorge Martín-Forero</strong>, psicólogo para la depresión en
+                    Puerta del Ángel (Latina, Madrid). Trabajo con adolescentes y adultos que han perdido las ganas o
+                    la energía para casi todo: vemos qué la mantiene y lo trabajamos a tu ritmo.</p>
+                <a href="#reserva-final" class="ans-btn ans-hero-btn">Reserva tu primera consulta gratuita</a>
+                <p class="ans-hero-valoracion"><span class="ans-hero-estrellas" aria-hidden="true">★★★★★</span>
+                    <strong>5,0</strong> en Doctoralia y Google · <span class="sin-corte">Primera consulta presencial
+                        y gratuita</span></p>
             </div>
 
+            <div class="ans-hero-lado">
             <figure class="ans-hero-foto">
                 <img src="foto-perfil-1024x1024.webp" alt="Jorge Martín-Forero, psicólogo sanitario"
                     width="1024" height="1024" fetchpriority="high">
                 <figcaption><strong>Jorge Martín-Forero</strong><span>Psicólogo General Sanitario · <span class="sin-corte">Col. M-41750</span></span></figcaption>
             </figure>
+                <p class="ans-hero-enlaces"><a href="#" data-abrir-modal="modal-historia">Mi historia</a>
+                    <span aria-hidden="true">·</span> <a href="#" data-abrir-modal="modal-formacion">Mi formación</a></p>
             </div>
-
-            <div class="ans-reserva" id="reserva">
-                <div class="ans-reserva-cabecera">
-                    <h2>Reserva tu primera consulta informativa gratuita</h2>
-                    <p>30 minutos, sin compromiso y confidencial. Elige el día y la hora que mejor te vengan.</p>
-                </div>
-
-                <!-- Cal inline embed (mismo calendario que la página principal) -->
-                <div class="ans-cal" id="cal-inline-hero"></div>
-
-                <p class="ans-cta-alternativa">¿Prefieres escribir antes? <a
-                        href="https://wa.me/34684799758?text=Hola%2C%20he%20le%C3%ADdo%20tu%20p%C3%A1gina%20sobre%20depresi%C3%B3n%20y%20me%20gustar%C3%ADa%20informaci%C3%B3n."
-                        target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i>
-                        WhatsApp</a> o <a href="tel:684799758" class="sin-corte">684 799 758</a></p>
             </div>
 
             <a href="#historia" class="ans-seguir-leyendo">¿Por qué no se te pasa? Sigue leyendo <i
@@ -98,43 +191,39 @@
         <!-- ===== 2. LA HISTORIA ===== -->
         <section id="historia" class="ans-historia container">
             <div class="ans-tarjeta ans-historia-tarjeta">
-                <p class="ans-eyebrow">Una historia que quizá te suene</p>
-                <h2>Nadie se dio cuenta.<br>Ni siquiera tú.</h2>
+                <h2>En el trabajo nadie lo nota.<br>En casa ya no puedes más.</h2>
 
-                <p class="ans-capital">Es domingo por la tarde y llevas tres horas en el sofá. La serie avanza sola
-                    mientras miras el móvil sin leer nada. En la cocina se acumulan los platos de ayer. Sabes que
-                    deberías levantarte. No puedes. No es que no quieras: es que no puedes.</p>
+                <p class="ans-capital">Suena la alarma y lo primero que piensas es cuánto falta para poder volver a la
+                    cama. Has dormido ocho horas, pero te levantas igual de cansado. Te duchas, te vistes y sales de
+                    casa en piloto automático.</p>
 
-                <p>Tienes un mensaje de tu amiga desde el martes: «¿Cómo estás? Hace mucho que no sé de ti». Lo has
-                    abierto cinco veces. Escribes «bien, liado con el trabajo» y lo borras. Al final no contestas.
-                    Mañana. Mañana sí.</p>
+                <p>En el trabajo cumples. Contestas correos, sonríes en las reuniones y nadie nota nada. Pero te cuesta
+                    concentrarte y todo te lleva el doble de tiempo. Cuando llegas a casa ya no te queda energía para
+                    nada: ni para cocinar, ni para llamar a nadie, ni para lo que antes te gustaba.</p>
 
-                <p>La guitarra lleva meses en su funda. Dejaste de correr, de quedar, de cocinar algo que no fuera
-                    rápido. No pasó de golpe: todo se fue apagando poco a poco, como cuando alguien baja la luz de una
-                    habitación y tardas en darte cuenta.</p>
+                <p>Los mensajes de tus amigos se van quedando sin contestar. Dices que estás liado. El fin de semana lo
+                    pasas en el sofá, con el móvil en la mano, y el domingo por la noche te sientes peor que el
+                    viernes.</p>
 
-                <p>En el trabajo sonríes, cumples, respondes. Nadie lo nota. Luego llegas a casa y te derrumbas, con el
-                    cansancio de haber fingido todo el día. Y está esa voz: «tienes trabajo, gente que te quiere, ¿de
-                    qué te quejas?». A la tristeza se le suma la culpa por estar triste.</p>
+                <p>Y por dentro está esa voz: «tienes trabajo, gente que te quiere, ¿de qué te quejas?». A la tristeza
+                    se le suma la culpa por estar triste.</p>
 
                 <blockquote class="ans-giro">
-                    Lo que nadie te ha dicho es esto: <strong>no es pereza ni falta de voluntad</strong>. Es como si
-                    alguien hubiera bajado el volumen del mundo y, a la vez, te hubiera quitado la batería. Y no es
-                    culpa tuya.
+                    No es pereza ni falta de voluntad, y tampoco es culpa tuya. La depresión cambia cómo funcionan la
+                    energía, el sueño, el ánimo y la forma de pensar.
                 </blockquote>
 
-                <p>Esa niebla se puede atravesar. No de golpe ni a base de fuerza de voluntad, sino paso a paso y con
-                    alguien al lado. Volver a contestar ese mensaje. Volver a sacar la guitarra. Volver a ti.</p>
+                <p>Se puede salir de ella, aunque no a base de fuerza de voluntad. Poco a poco, y con ayuda, se
+                    recupera lo que se había ido apagando.</p>
 
                 <p class="ans-nota-historia">Esta historia no es la de ningún paciente concreto: reúne situaciones que
                     muchas personas con depresión reconocen como propias.</p>
             </div>
         </section>
 
-        <!-- ===== 3. QUÉ ES LA DEPRESIÓN (PARTE INFORMATIVA, CONDENSADA) ===== -->
+        <!-- ===== 3. QUÉ ES LA DEPRESIÓN Y CÓMO LA TRABAJO ===== -->
         <section class="ans-info">
             <div class="container">
-                <p class="ans-eyebrow ans-eyebrow-claro">Lo que dice la ciencia</p>
                 <h2>Depresión, en pocas palabras</h2>
 
                 <div class="ans-info-grid">
@@ -167,17 +256,16 @@
                     </div>
 
                     <div class="ans-tarjeta">
-                        <h3>¿Tiene tratamiento?</h3>
-                        <p><strong>Sí.</strong> Según la Organización Mundial de la Salud, <strong>la terapia
-                                psicológica es el primer tratamiento</strong> para la depresión; en los casos moderados
-                            o graves puede combinarse con medicación. Si ya la tomas, la terapia la complementa. En
-                            terapia trabajamos para:</p>
-                        <ul class="ans-lista-check">
-                            <li>Entender qué mantiene <strong>tu</strong> depresión.</li>
-                            <li>Recuperar, poco a poco, lo que te da energía y sentido.</li>
-                            <li>Bajar el volumen de la voz crítica y de la culpa.</li>
-                            <li>Trabajar con <strong>EMDR</strong> las experiencias pasadas que la alimentan.</li>
-                        </ul>
+                        <h3>¿Cómo trabajo la depresión?</h3>
+                        <p>Según la Organización Mundial de la Salud, <strong>la terapia psicológica es el primer
+                                tratamiento</strong> para la depresión; en los casos moderados o graves puede
+                            combinarse con medicación. Aislarte, dejar lo que te gustaba o exigirte todavía más alivia a
+                            corto plazo, pero a la larga la mantiene. Y muchas veces detrás hay <strong>experiencias
+                                que el cerebro no terminó de procesar</strong>: una pérdida, una etapa de mucha presión,
+                            una relación que te hizo daño.</p>
+                        <p>En consulta entendemos qué mantiene tu depresión, recuperamos poco a poco lo que te da
+                            energía y, con <strong>EMDR</strong>, reprocesamos esas experiencias para que pierdan su
+                            carga. Siempre adaptándonos a ti.</p>
                         <p class="ans-matiz">Si tienes pensamientos de muerte o de hacerte daño, no esperes: llama al
                             <a href="tel:024"><strong>024</strong></a>, gratuito, confidencial y disponible las 24
                             horas.</p>
@@ -197,7 +285,233 @@
             </div>
         </section>
 
-        <!-- ===== 4. CTA FINAL ===== -->
+        <!-- ===== 4. RESEÑAS (igual que en la página principal) ===== -->
+        <section id="testimonios" class="seccion-clara-con-fondo">
+            <div class="container">
+                <h2>Lo que dicen mis pacientes</h2>
+
+                <!-- Reseñas reales de Doctoralia y de Google, mostradas dentro de la web.
+                     Textos copiados de los perfiles el 15/12/2026: si llegan reseñas nuevas,
+                     hay que añadirlas aquí (y actualizar la nota y el número). -->
+                <div class="resenas-plataformas">
+                    <article class="resena-plataforma">
+                        <header class="resena-cabecera">
+                            <span class="resena-icono"><i class="fas fa-user-doctor"></i></span>
+                            <div>
+                                <h3>Opiniones en Doctoralia</h3>
+                                <p class="resena-nota"><strong>5,0</strong>
+                                    <span class="resena-estrellas" aria-label="5 de 5 estrellas">★★★★★</span>
+                                    <span>4 opiniones verificadas</span></p>
+                            </div>
+                        </header>
+
+                        <div class="resena-carrusel">
+                            <ul class="resena-lista">
+                                <li class="resena-item">
+                                    <span class="resena-estrellas" aria-label="5 de 5 estrellas">★★★★★</span>
+                                    <p class="resena-texto">«Acudir a las sesiones con Jorge es una de las mejores
+                                        decisiones que he tomado. Destacaría su empatía y cercanía, creando un ambiente de
+                                        confianza desde el primer momento. Escucha con mucha atención y dedicación, lo cual
+                                        ha hecho que todas las sesiones sean muy enriquecedoras y positivas. Gracias a él,
+                                        he mejorado muchos ámbitos de mi vida. Es un gran profesional, completamente
+                                        recomendable.»</p>
+                                    <p class="resena-autor">A. P. · mayo de 2025</p>
+                                </li>
+                                <li class="resena-item">
+                                    <span class="resena-estrellas" aria-label="5 de 5 estrellas">★★★★★</span>
+                                    <p class="resena-texto">«Jorge es un excelente profesional que nos ayudó mucho con mi
+                                        hijo. Nos informó puntualmente de los avances y cuando consideró que las sesiones
+                                        debían de finalizar fue muy claro y honesto. Lo recomiendo 100%.»</p>
+                                    <p class="resena-autor">J. C. · mayo de 2025</p>
+                                </li>
+                                <li class="resena-item">
+                                    <span class="resena-estrellas" aria-label="5 de 5 estrellas">★★★★★</span>
+                                    <p class="resena-texto">«Ha cubierto todas mis expectativas. Lo recomiendo.»</p>
+                                    <p class="resena-autor">M. E. L. · marzo de 2025</p>
+                                </li>
+                                <li class="resena-item">
+                                    <span class="resena-estrellas" aria-label="5 de 5 estrellas">★★★★★</span>
+                                    <p class="resena-texto">«Es un gran profesional, empático, que en seguida conecta con
+                                        tus inquietudes y reconduce la sesión a lo que necesitas.»</p>
+                                    <p class="resena-autor">J. · noviembre de 2024</p>
+                                </li>
+                            </ul>
+                            <div class="resena-controles">
+                                <button type="button" class="resena-flecha resena-flecha--prev" aria-label="Opinión anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+                                <div class="resena-puntos"></div>
+                                <button type="button" class="resena-flecha resena-flecha--next" aria-label="Siguiente opinión"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+                            </div>
+                        </div>
+
+                    </article>
+
+                    <article class="resena-plataforma">
+                        <header class="resena-cabecera">
+                            <span class="resena-icono"><i class="fab fa-google"></i></span>
+                            <div>
+                                <h3>Reseñas en Google</h3>
+                                <p class="resena-nota"><strong>5,0</strong>
+                                    <span class="resena-estrellas" aria-label="5 de 5 estrellas">★★★★★</span>
+                                    <span>3 reseñas</span></p>
+                            </div>
+                        </header>
+
+                        <div class="resena-carrusel">
+                            <ul class="resena-lista">
+                                <li class="resena-item">
+                                    <span class="resena-estrellas" aria-label="5 de 5 estrellas">★★★★★</span>
+                                    <p class="resena-texto">«He ido durante unos meses a terapia con Jorge y me ha ayudado
+                                        muchísimo. Os lo recomiendo.»</p>
+                                    <p class="resena-autor">S. M. · noviembre de 2026</p>
+                                </li>
+                                <li class="resena-item">
+                                    <span class="resena-estrellas" aria-label="5 de 5 estrellas">★★★★★</span>
+                                    <p class="resena-texto">«Como psicólogo, ha cumplido todas mis expectativas, me ha
+                                        ayudado muchísimo, y eso que al principio no se lo puse muy fácil. Y como persona,
+                                        estupendo. Lo recomiendo; yo pienso seguir, aunque estoy mucho mejor.»</p>
+                                    <p class="resena-autor">E. L. · febrero de 2026</p>
+                                </li>
+                            </ul>
+                            <div class="resena-controles">
+                                <button type="button" class="resena-flecha resena-flecha--prev" aria-label="Opinión anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+                                <div class="resena-puntos"></div>
+                                <button type="button" class="resena-flecha resena-flecha--next" aria-label="Siguiente opinión"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+                            </div>
+                        </div>
+
+                    </article>
+                </div>
+
+                <div class="resenas-cta">
+                    <a href="#reserva-final" class="ans-btn">Reserva tu primera consulta gratuita</a>
+                </div>
+
+                <script>
+                    /* Reseñas: «Leer más» y carrusel (flechas, puntos y deslizar con el dedo) */
+                    document.querySelectorAll('.resena-texto').forEach(function (p) {
+                        if (p.scrollHeight - p.clientHeight < 4) return;
+                        var b = document.createElement('button');
+                        b.type = 'button';
+                        b.className = 'resena-mas';
+                        b.textContent = 'Leer más';
+                        b.addEventListener('click', function () {
+                            var abierto = p.classList.toggle('resena-texto--abierto');
+                            b.textContent = abierto ? 'Leer menos' : 'Leer más';
+                        });
+                        p.insertAdjacentElement('afterend', b);
+                    });
+
+                    document.querySelectorAll('.resena-carrusel').forEach(function (c) {
+                        var lista = c.querySelector('.resena-lista');
+                        var items = lista.querySelectorAll('.resena-item');
+                        var puntos = c.querySelector('.resena-puntos');
+                        var total = items.length;
+                        if (total < 2) { c.querySelector('.resena-controles').hidden = true; return; }
+
+                        function actual() { return Math.round(lista.scrollLeft / lista.clientWidth); }
+                        function ir(i) {
+                            i = (i + total) % total;
+                            lista.scrollTo({ left: i * lista.clientWidth, behavior: 'smooth' });
+                        }
+                        items.forEach(function (item, i) {
+                            var d = document.createElement('button');
+                            d.type = 'button';
+                            d.className = 'resena-punto' + (i === 0 ? ' activo' : '');
+                            d.setAttribute('aria-label', 'Ver opinión ' + (i + 1) + ' de ' + total);
+                            d.addEventListener('click', function () { ir(i); });
+                            puntos.appendChild(d);
+                        });
+                        c.querySelector('.resena-flecha--prev').addEventListener('click', function () { ir(actual() - 1); });
+                        c.querySelector('.resena-flecha--next').addEventListener('click', function () { ir(actual() + 1); });
+                        lista.addEventListener('scroll', function () {
+                            var a = actual();
+                            puntos.querySelectorAll('.resena-punto').forEach(function (d, i) {
+                                d.classList.toggle('activo', i === a);
+                            });
+                        }, { passive: true });
+                    });
+                </script>
+            </div>
+        </section>
+
+        <!-- ===== 5. SOBRE MÍ (igual que en la página principal) ===== -->
+        <section id="quien-soy" class="container seccion">
+            <h2>¿Quién soy?</h2>
+            <div class="quien-soy-grid">
+                <div class="quien-soy-texto">
+                    <div class="quien-soy-texto-contenedor">
+                        <p style="font-size: 1.1rem; line-height: 1.7;">
+                            Hola, soy Jorge. Soy <strong>psicólogo sanitario</strong> y padre. Mi camino no ha sido el
+                            habitual: empecé en la ciencia y trabajé años como profesor de FP, viendo de cerca las
+                            dificultades de los jóvenes.
+                        </p>
+
+                        <p style="font-size: 1.1rem; line-height: 1.7; margin-top: 1rem;">
+                            Hoy, combino esa experiencia con formación en trauma (<strong>EMDR</strong>) y
+                            <strong>apego</strong>. Con la depresión, mi forma de trabajar es entender contigo qué la
+                            mantiene, recuperar poco a poco lo que te da energía y reprocesar con EMDR lo que la
+                            alimenta.
+                        </p>
+
+                        <p style="font-size: 1.1rem; line-height: 1.7; margin-top: 1rem;">
+                            Mi consulta está en el barrio de <strong>Puerta del Ángel (Latina)</strong>, ofreciendo un
+                            espacio de <strong>terapia presencial y asequible</strong> para vecinos del Paseo de
+                            Extremadura, Lucero y alrededores.
+                        </p>
+
+                        <div class="quien-soy-botones">
+                            <a id="btn-historia" href="#" class="btn btn-secundario">Mi historia completa</a>
+                            <a id="btn-formacion" href="#" class="btn">Formación en psicología</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quien-soy-img">
+                    <img class="retrato-recortado" src="jorge-retrato-color.webp" alt="Jorge Martín-Forero, psicólogo" width="820" height="820" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 6. PREGUNTAS FRECUENTES ===== -->
+        <section id="preguntas" class="ans-faq container">
+            <div class="ans-tarjeta ans-faq-tarjeta">
+                <h2>Preguntas frecuentes</h2>
+                <details class="ans-faq-item">
+                    <summary>¿Qué pasa en la primera consulta gratuita?</summary>
+                    <p>Es una primera visita de 30 minutos, en persona y sin compromiso, en la consulta de Puerta del Ángel. Me cuentas qué te está pasando, te explico cómo lo trabajaríamos y resuelvo tus dudas. Después decides con calma si quieres empezar.</p>
+                </details>
+                <details class="ans-faq-item">
+                    <summary>¿Cuánto cuesta la terapia?</summary>
+                    <p>La primera consulta es gratuita. Después, cada sesión dura 50 minutos y cuesta 60 €.</p>
+                </details>
+                <details class="ans-faq-item">
+                    <summary>¿Es presencial u online?</summary>
+                    <p>Las dos opciones. La consulta está en la C/ de la Milagrosa, 4 (Puerta del Ángel), junto al metro Alto de Extremadura. Si te viene mejor, las sesiones también pueden ser online, por videollamada. La primera consulta gratuita es presencial.</p>
+                </details>
+                <details class="ans-faq-item">
+                    <summary>¿Cuántas sesiones voy a necesitar?</summary>
+                    <p>Depende de cada persona y de lo que haya detrás de la depresión, así que no te daré una cifra cerrada sin conocerte. Lo que sí hago es revisar contigo cada cierto tiempo cómo vas, para que sepas en qué punto estás. Y cuando ya no me necesitas, te lo digo.</p>
+                </details>
+                <details class="ans-faq-item">
+                    <summary>¿Qué se siente en una sesión de EMDR? ¿Voy a perder el control?</summary>
+                    <p>No. Estás despierto y consciente en todo momento: no es hipnosis. Antes de trabajar ningún recuerdo te enseño herramientas para calmarte, y puedes parar cuando quieras.</p>
+                </details>
+                <details class="ans-faq-item">
+                    <summary>¿Es confidencial?</summary>
+                    <p>Sí. Todo lo que hablamos está protegido por el secreto profesional y por la normativa de protección de datos.</p>
+                </details>
+                <details class="ans-faq-item">
+                    <summary>¿Tengo que dejar la medicación?</summary>
+                    <p>No. Como psicólogo no receto ni retiro medicación: eso lo decide tu médico. La terapia es compatible con el tratamiento que ya tengas y, si te parece útil, puedo coordinarme con él.</p>
+                </details>
+                <details class="ans-faq-item">
+                    <summary>¿Trabajas con seguros médicos?</summary>
+                    <p>No. No trabajo con compañías de seguros: la terapia es privada, con el precio indicado arriba.</p>
+                </details>
+            </div>
+        </section>
+
+        <!-- ===== 7. CTA FINAL ===== -->
         <section class="ans-final container">
             <div class="ans-final-grid">
                 <div class="ans-final-foto">
@@ -205,13 +519,13 @@
                 </div>
 
                 <div class="ans-final-texto">
-                    <h2>Pedir ayuda no es rendirse</h2>
-                    <p>Soy <strong>Jorge Martín-Forero</strong>, Psicólogo General Sanitario (Col. M-41750). Mi
-                        consulta está en <strong>Puerta del Ángel (Latina)</strong>, un espacio tranquilo donde puedes
-                        contar lo que te pasa sin juicios y a tu ritmo.</p>
+                    <h2>Reserva tu primera consulta</h2>
+                    <p>Soy <strong>Jorge Martín-Forero</strong>, Psicólogo General Sanitario (Col. M-41750). Si no
+                        tienes claro si lo que te pasa es depresión o si la terapia es para ti, la primera consulta
+                        sirve precisamente para eso.</p>
 
                     <ol class="ans-pasos">
-                        <li><span>1</span><div><strong>Reservas</strong> tu consulta informativa gratuita de 30 minutos.</div></li>
+                        <li><span>1</span><div><strong>Reservas</strong> tu primera consulta gratuita: 30 minutos, en persona, en mi consulta de la C/&nbsp;de&nbsp;la&nbsp;Milagrosa,&nbsp;4 (metro Alto de Extremadura).</div></li>
                         <li><span>2</span><div><strong>Nos conocemos.</strong> Me cuentas qué te está pasando y te
                                 explico cómo podríamos trabajarlo.</div></li>
                         <li><span>3</span><div><strong>Tú decides</strong>, sin compromiso. Si seguimos, las sesiones
@@ -248,7 +562,7 @@
     </footer>
 
     <a href="https://wa.me/34684799758?text=Hola%2C%20he%20le%C3%ADdo%20tu%20p%C3%A1gina%20sobre%20depresi%C3%B3n%20y%20me%20gustar%C3%ADa%20informaci%C3%B3n."
-        class="whatsapp-flotante" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+        class="whatsapp-flotante" style="z-index:10000;" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
         <span class="whatsapp-letrero">Contacta conmigo y reserva tu<br>primera cita gratuita</span>
         <i class="fab fa-whatsapp"></i>
     </a>
@@ -257,7 +571,7 @@
     <script type="text/javascript">
         (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
 
-        ["hero", "final"].forEach(function (zona) {
+        ["final"].forEach(function (zona) {
             var ns = "30min-" + zona;
             Cal("init", ns, { origin: "https://app.cal.com" });
             Cal.ns[ns]("inline", {
@@ -267,6 +581,8 @@
             });
             // Fondo del calendario semitransparente y bordes en roble, a juego con el panel crema
             Cal.ns[ns]("ui", {
+                // Siempre en claro: en móviles con modo oscuro el calendario salía negro y no se leía
+                "theme": "light",
                 "cssVarsPerTheme": {
                     "light": {
                         "cal-brand": "#E2725B",
@@ -283,6 +599,62 @@
         });
     </script>
     <!-- Cal inline embed code ends -->
+
+    <!-- Google Ads: medición de reservas (Cal.com), clics en WhatsApp y clics en el teléfono -->
+    <script>
+        // Reserva completada en cualquiera de los dos calendarios de la página
+        ["final"].forEach(function (zona) {
+            Cal.ns["30min-" + zona]("on", {
+                action: "bookingSuccessfulV2",
+                callback: function () {
+                    gtag('event', 'conversion', { 'send_to': 'AW-18499235802/jAklCNuFzMAdENrfj_VE' });
+                }
+            });
+        });
+
+        // Clics en el WhatsApp y en el teléfono de la consulta (no cuenta los enlaces al 024 ni al 112)
+        document.querySelectorAll('a[href^="https://wa.me/34684799758"], a[href="tel:684799758"]').forEach(function (a) {
+            a.addEventListener('click', function () {
+                var destino = a.href.indexOf('wa.me') > -1
+                    ? 'AW-18499235802/zSzVCN6FzMAdENrfj_VE'   // Clic en WhatsApp (web)
+                    : 'AW-18499235802/tRkACOGFzMAdENrfj_VE';  // Clic en teléfono (web)
+                gtag('event', 'conversion', { 'send_to': destino });
+            });
+        });
+    </script>
+
+    <!-- Aviso de cookies: barra fina abajo, deja libre el botón de WhatsApp -->
+    <div id="aviso-cookies" role="region" aria-label="Aviso de cookies"
+        style="display:none; position:fixed; left:0; right:0; bottom:0; z-index:9998; background:rgba(28,22,18,.96); color:#eee; font-family:Roboto, sans-serif; font-size:12.5px; line-height:1.4; padding:10px 90px 10px 16px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; max-width:1100px; margin:0 auto;">
+            <span style="flex:1 1 260px;">Utilizamos cookies propias y de terceros para analizar el uso de la web y
+                mejorar nuestros servicios. <a href="politica-privacidad.html" style="color:#E2725B;">Más
+                    información</a></span>
+            <span style="display:flex; gap:8px;">
+                <button type="button" id="cookies-rechazar"
+                    style="padding:5px 12px; border-radius:6px; border:1px solid #E2725B; background:transparent; color:#E2725B; cursor:pointer; font:inherit;">Rechazar</button>
+                <button type="button" id="cookies-aceptar"
+                    style="padding:5px 12px; border-radius:6px; border:1px solid #E2725B; background:#E2725B; color:#fff; cursor:pointer; font:inherit;">Aceptar</button>
+            </span>
+        </div>
+    </div>
+    <script>
+        (function () {
+            var aviso = document.getElementById('aviso-cookies');
+            var guardado = null;
+            try { guardado = localStorage.getItem('consentimiento_cookies'); } catch (e) { }
+            if (!guardado) aviso.style.display = 'block';
+            function elegir(valor) {
+                try { localStorage.setItem('consentimiento_cookies', valor); } catch (e) { }
+                if (valor === 'aceptado') {
+                    gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', analytics_storage: 'granted' });
+                }
+                aviso.style.display = 'none';
+            }
+            document.getElementById('cookies-aceptar').addEventListener('click', function () { elegir('aceptado'); });
+            document.getElementById('cookies-rechazar').addEventListener('click', function () { elegir('rechazado'); });
+        })();
+    </script>
 
     <!-- Letrero de WhatsApp: en ordenador siempre visible; en móvil solo aparece al llegar a la
          sección final, para no tapar el calendario ni el texto mientras se lee -->
@@ -302,6 +674,55 @@
             actualizar();
         })();
     </script>
+
+    <!-- Enlaces «Mi historia» y «Mi formación» de la portada: abren las mismas ventanas -->
+    <script>
+        document.querySelectorAll('[data-abrir-modal]').forEach(function (a) {
+            a.addEventListener('click', function (e) {
+                e.preventDefault();
+                var m = document.getElementById(a.getAttribute('data-abrir-modal'));
+                if (m) m.classList.add('modal-open');
+            });
+        });
+    </script>
+
+    <!-- Ventanas de «Mi historia» y «Formación» (igual que en la página principal) -->
+    <div id="modal-historia" class="modal">
+        <div class="modal-content">
+            <a href="#" class="modal-close">&times;</a>
+            <h3>Mi historia</h3>
+            <p>Mi camino hasta aquí ha sido un proceso de autodescubrimiento. Empecé en 2009 (con 18 años) como
+                voluntario con adolescentes, pero mi carrera se dirigió primero a la ciencia (Graduado en Biología y
+                Máster en Biotecnología). Pronto descubrí que el laboratorio no me llenaba; me faltaba el contacto
+                humano.</p>
+            <p>Di un giro y empecé a trabajar en lo social y educativo: primero como educador social y luego como
+                profesor de Formación Profesional Básica. Disfrutaba, pero sentía que me quedaba corto. Veía
+                dificultades en los jóvenes que iban más allá de lo académico.</p>
+            <p>Por eso, mientras trabajaba como profesor, decidí estudiar Psicología. En 2017 me matriculé en la UNED.
+            </p>
+            <p>Al terminar el Grado, cursé el Máster en Psicología General Sanitaria (MPGS) en la Universidad Europea.
+                Actualmente, continúo mi formación especializándome en trauma y apego, a través de herramientas como
+                EMDR y el Círculo de la Seguridad Parental.</p>
+            <p>Hoy, utilizo todo ese bagaje —la ciencia, la educación y la clínica— para ayudar a adolescentes, jóvenes
+                y sus familias.</p>
+        </div>
+    </div>
+
+    <div id="modal-formacion" class="modal">
+        <div class="modal-content">
+            <a href="#" class="modal-close">&times;</a>
+            <h3>Formación y acreditaciones</h3>
+
+            <h4>Psicología y terapia</h4>
+            <ul>
+                <li>Psicólogo General Sanitario (Nº Colegiado M-41750)</li>
+                <li>Máster en Psicología General Sanitaria (MPGS) (Universidad Europea) (2022-2024)</li>
+                <li>Graduado en Psicología (UNED) (2017-2021)</li>
+                <li>Formación en EMDR (Nivel I y II) (2024-2025)</li>
+                <li>Formación en el Círculo de la Seguridad Parental</li>
+            </ul>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 

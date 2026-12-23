@@ -15,10 +15,12 @@ document.addEventListener("DOMContentLoaded", function() {
     // Botones que abren los modales
     const btnHistoria = document.getElementById("btn-historia");
     const btnFormacion = document.getElementById("btn-formacion");
+    const btnCirculo = document.getElementById("btn-circulo");
 
     // Los modales (las ventanas)
     const modalHistoria = document.getElementById("modal-historia");
     const modalFormacion = document.getElementById("modal-formacion");
+    const modalCirculo = document.getElementById("modal-circulo");
 
     // TODOS los botones de cerrar (los que tienen la 'x')
     const closeButtons = document.querySelectorAll(".modal-close");
@@ -52,6 +54,14 @@ document.addEventListener("DOMContentLoaded", function() {
         btnFormacion.addEventListener("click", function(event) {
             event.preventDefault();
             abrirModal(modalFormacion);
+        });
+    }
+
+    // Abrir modal del Círculo de Seguridad
+    if (btnCirculo && modalCirculo) {
+        btnCirculo.addEventListener("click", function(event) {
+            event.preventDefault();
+            abrirModal(modalCirculo);
         });
     }
 
